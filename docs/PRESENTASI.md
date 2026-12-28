@@ -5,7 +5,7 @@ Angka di bawah memakai data per Desember 2026. Teks di mode presentasi menghitun
 | Langkah | Yang ditunjukkan | Kalimat kunci |
 |---|---|---|
 | 1. Satu keluarga | Cukupkah?, 4 orang, satu UMK Kota Yogyakarta | "Upah minimum 2027 di kota Rp3.015.487. Dibagi empat orang, Rp753.872. Garis kemiskinannya Rp818.090. Belum cukup." |
-| 2. Dua orang bekerja | Ganti ke dua upah minimum, lalu minta angka dari penonton | "Dua orang bekerja membuat keluarga ini naik anak tangga." |
+| 2. Dua orang bekerja | Ganti ke dua upah minimum, lalu minta angka dari penonton | "Dua orang bekerja membuat tumpukan uangnya melewati batas aman." |
 | 3. Ke depan | Mesin Waktu | "Sejak 2018 kebutuhan dasar di kota naik 75%, upah hanya 65%. Itu satu-satunya wilayah yang upahnya kalah." |
 | 4. 100 orang | 100 Warga, tekan Putar | "10 dari 100 warga DIY masih miskin. Puncaknya 2021, saat pandemi." |
 | 5. Pola tersembunyi | Pola Tersembunyi, tanya dulu sebelum grafiknya dibahas | "Wilayah miskin justru paling sedikit penganggurnya. Orang yang sangat butuh uang tidak bisa menunggu pekerjaan bagus." |

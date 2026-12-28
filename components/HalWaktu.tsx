@@ -6,11 +6,11 @@ import { CARA_RAMAL, ujiCara, type CaraRamal } from "@/lib/statistik";
 import { persen, rp, rpRingkas } from "@/lib/format";
 import { useSitus } from "@/lib/konteks";
 import { WILAYAH, type Titik } from "@/lib/tabel";
+import { BUTUH, UPAH } from "@/lib/warna";
 import { Geser, Kepala, PilihOrang, PilihWilayah } from "./Bagian";
 import Garis from "./Garis";
 
 const UJUNG = 2035;
-const UPAH = "#0f7a5a", BUTUH = "#d97706";
 
 export default function HalWaktu() {
   const { data, wilayah, orang } = useSitus();
@@ -50,11 +50,11 @@ export default function HalWaktu() {
 
   return (
     <>
-      <Kepala judul="Sampai kapan upah bisa mengejar kebutuhan dasar?">Garis putus-putus adalah perkiraan sampai {UJUNG}. Geser angkanya untuk mencoba masa depan yang lain.</Kepala>
+      <Kepala judul="Sampai kapan upah bisa mengejar kebutuhan dasar?">Garis titik-titik adalah perkiraan sampai {UJUNG}. Geser angkanya untuk mencoba masa depan yang lain.</Kepala>
       <div className="saring"><PilihWilayah /><PilihOrang /></div>
       <section className="blok rapat">
-        <p className="jawaban">{kalimat}</p>
-        <p className="redup">Pada {UJUNG}, {selisih >= 0 ? "sisa" : "kekurangan"}nya sekitar {rpRingkas(Math.abs(selisih))} sebulan bila kecepatan kenaikannya seperti di bawah ini.</p>
+        <div className="label-jawaban"><p className="jawaban">{kalimat}</p>
+        <p>Pada {UJUNG}, {selisih >= 0 ? "sisa" : "kekurangan"}nya sekitar {rpRingkas(Math.abs(selisih))} sebulan bila kecepatan kenaikannya seperti di bawah ini.</p></div>
         <Garis tinggi={340} ringkasan={kalimat} format={rp} formatSumbu={(n) => (n ? `${(n / 1e6).toLocaleString("id-ID")} jt` : "0")}
           seri={[
             { nama: `Upah minimum ${wilayah}`, warna: UPAH, titik: umk, ramalan: ru.map((r) => ({ x: r.th, n: r.n, bawah: r.bawah, atas: r.atas })) },
@@ -70,7 +70,7 @@ export default function HalWaktu() {
       <div className="dua-kolom">
         <section className="blok">
           <h2>Siapa menang balapan sejak {lomba[0].dari}?</h2>
-          <p className="redup">Kenaikan total sampai {lomba[0].ke}. Bila titik jingga ada di kanan, kebutuhan dasar naik lebih cepat dari upah.</p>
+          <p className="redup">Kenaikan total sampai {lomba[0].ke}. Bila titik merah ada di kanan, kebutuhan dasar naik lebih cepat dari upah.</p>
           <ul className="legenda"><li><i style={{ background: UPAH }} />Upah minimum</li><li><i style={{ background: BUTUH }} />Kebutuhan dasar</li></ul>
           <div className="halter">
             {lomba.map((l) => (

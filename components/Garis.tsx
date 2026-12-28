@@ -43,7 +43,12 @@ export default function Garis({ seri, format, formatSumbu = format, labelX = Str
   if (!semuaX.length) return <p className="redup">Belum ada angka untuk digambar.</p>;
   const ticks = sumbuRapi(dariNol ? Math.min(0, ...semuaY) : Math.min(...semuaY), Math.max(...semuaY));
   const [y0, y1] = [ticks[0], ticks[ticks.length - 1]];
-  const m = { a: 14, k: 60, b: 28, ka: 18 };
+  // nama di ujung garis hanya bila muat dan tidak bertabrakan; legenda selalu ada
+  const ujung = seri.map((s) => { const r = s.ramalan?.at(-1); const t = s.titik.at(-1); return r ? { s, x: r.x, n: r.n } : t ? { s, x: t[0], n: t[1] } : null; }).filter((u) => u !== null);
+  const skalaY = (n: number) => ((n - y0) / (y1 - y0)) * (tinggi - 48);
+  const muat = seri.length > 1 && w > 640 && ujung.every((u, i) => u.s.nama.length <= 30 && u.x === semuaX.at(-1) && ujung.every((v, k) => k === i || Math.abs(skalaY(u.n) - skalaY(v.n)) > 40));
+  const m = { a: 20, k: 60, b: 28, ka: muat ? 172 : 18 };
+  const awalRamal = seri.some((s) => s.ramalan) ? Math.min(...seri.filter((s) => s.ramalan).map((s) => s.titik.at(-1)![0])) : null;
   const X = (x: number) => m.k + (semuaX.length === 1 ? 0.5 : (x - semuaX[0]) / (semuaX[semuaX.length - 1] - semuaX[0])) * (w - m.k - m.ka);
   const Y = (y: number) => tinggi - m.b - ((y - y0) / (y1 - y0)) * (tinggi - m.a - m.b);
   const jalur = (p: [number, number][]) => p.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join("");
@@ -83,6 +88,7 @@ export default function Garis({ seri, format, formatSumbu = format, labelX = Str
               const i = aktif === null ? semuaX.length - 1 : semuaX.indexOf(aktif) + (e.key === "ArrowRight" ? 1 : -1);
               setAktif(semuaX[Math.max(0, Math.min(semuaX.length - 1, i))]);
             }}>
+            {awalRamal !== null && <g><rect x={X(awalRamal)} y={m.a - 16} width={w - m.ka - X(awalRamal)} height={tinggi - m.b - m.a + 16} className="wilayah-ramal" /><text x={X(awalRamal) + 10} y={m.a + 17} className="sumbu">Perkiraan</text></g>}
             {ticks.map((t) => <g key={t}><line x1={m.k} x2={w - m.ka} y1={Y(t)} y2={Y(t)} className="kisi" /><text x={m.k - 8} y={Y(t) + 4} textAnchor="end" className="sumbu">{formatSumbu(t)}</text></g>)}
             {semuaX.map((x, i) => (semuaX.length - 1 - i) % lompat === 0 && <text key={x} x={X(x)} y={tinggi - 8} textAnchor={i === semuaX.length - 1 && labelX(x).length > 6 ? "end" : "middle"} className="sumbu">{labelX(x)}</text>)}
             {batas && <g><line x1={X(batas.x)} x2={X(batas.x)} y1={m.a} y2={tinggi - m.b} className="batas" /><text x={X(batas.x) + 6} y={m.a + 8} className="sumbu">{batas.label}</text></g>}
@@ -90,13 +96,14 @@ export default function Garis({ seri, format, formatSumbu = format, labelX = Str
               const r = s.ramalan;
               return (
                 <g key={s.nama}>
-                  {r && <path d={jalur(r.map((p) => [p.x, p.atas])) + jalur([...r].reverse().map((p) => [p.x, p.bawah])).replace("M", "L") + "Z"} fill={s.warna} opacity={0.11} />}
-                  <path d={jalur(s.titik)} fill="none" stroke={s.warna} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-                  {r && <path d={jalur(r.map((p) => [p.x, p.n]))} fill="none" stroke={s.warna} strokeWidth={2} strokeDasharray="2 6" strokeLinecap="round" />}
+                  {r && <path d={jalur(r.map((p) => [p.x, p.atas])) + jalur([...r].reverse().map((p) => [p.x, p.bawah])).replace("M", "L") + "Z"} fill={s.warna} opacity={0.13} />}
+                  <path d={jalur(s.titik)} fill="none" stroke={s.warna} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+                  {r && <path d={jalur(r.map((p) => [p.x, p.n]))} fill="none" stroke={s.warna} strokeWidth={2.5} strokeDasharray="1 6" strokeLinecap="round" />}
                   {s.titik.length > 0 && <circle cx={X(s.titik.at(-1)![0])} cy={Y(s.titik.at(-1)![1])} r={4.5} fill={s.warna} className="cincin" />}
                 </g>
               );
             })}
+            {muat && ujung.map((u) => <text key={u.s.nama} x={X(u.x) + 12} y={Y(u.n) - 2} className="ujung"><tspan className="ujung-n">{format(u.n)}</tspan><tspan x={X(u.x) + 12} dy={16}>{u.s.nama.length > 24 ? u.s.nama.split(" ").slice(0, 2).join(" ") : u.s.nama}</tspan></text>)}
             {aktif !== null && <g pointerEvents="none"><line x1={X(aktif)} x2={X(aktif)} y1={m.a} y2={tinggi - m.b} className="silang" />
               {seri.map((s) => { const b = baca(s, aktif); return b && <circle key={s.nama} cx={X(aktif)} cy={Y(b.n)} r={5} fill={s.warna} className="cincin" />; })}</g>}
           </svg>

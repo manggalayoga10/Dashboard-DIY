@@ -8,7 +8,7 @@ A version of Anthropic's `frontend-design` plugin (1.1.1) that designs in the Jo
 | `skills/jogja-cukup-design/references/brand.md` | Color, type, shape, components, charts, number formats, copy |
 | `skills/jogja-cukup-design/references/surfaces.md` | Dashboards, marketing pages, app screens |
 | `skills/jogja-cukup-design/assets/tokens.css` | CSS variables ready to import |
-| `skills/jogja-cukup-design/assets/logo.svg` | The diamond mark |
+| `skills/jogja-cukup-design/assets/logo.svg` | The logo |
 
 Colors, type and components come from `app/globals.css` and `components/` in this repository. When those change, update `tokens.css` and `brand.md` too.
 

@@ -6,36 +6,30 @@ import { akhir, balapan, KELAS } from "@/lib/hitung";
 import { angka, daftar, kali, persen, rp, rpRingkas } from "@/lib/format";
 import { gajiDi, posisi, useSitus, type SumberGaji } from "@/lib/konteks";
 import { WILAYAH } from "@/lib/tabel";
-import { Kepala, PetaPilih, PilihOrang } from "./Bagian";
+import { Kepala, PetaPilih, PilihOrang, SOSOK } from "./Bagian";
+import Lembaran from "./Lembaran";
 
 /* Skala geser logaritmik: 500 ribu sampai 50 juta */
 const MIN = Math.log(500_000), MAX = Math.log(50_000_000);
 const keGeser = (g: number) => ((Math.log(Math.min(Math.max(g, 500_000), 50_000_000)) - MIN) / (MAX - MIN)) * 1000;
 const dariGeser = (v: number) => { const g = Math.exp(MIN + (v / 1000) * (MAX - MIN)); const b = g < 5e6 ? 50_000 : 250_000; return Math.round(g / b) * b; };
 
+/** Lima kelas BPS sebagai anak tangga; yang sedang ditempati diberi warna dan sosok. */
 function Tangga({ rasio, gk }: { rasio: number; gk: number }) {
-  const W = 640, H = 250, lw = W / 5, dasar = 206, naik = 30;
   const i = Math.max(0, KELAS.findIndex((k) => rasio < k.sampai));
-  const a = Math.max(KELAS[i].dari, 0.35), b = Math.min(KELAS[i].sampai, 60);
-  const dalam = Math.min(0.88, Math.max(0.12, Math.log(Math.max(rasio, 0.35) / a) / Math.log(b / a)));
-  const x = (i + dalam) * lw, y = dasar - (i + 1) * naik;
   return (
-    <svg className="tangga" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Posisi: anak tangga ${KELAS[i].nama}, ${kali(rasio)} garis kemiskinan`}>
-      {KELAS.map((k, n) => {
-        const t = (n + 1) * naik;
-        return (
-          <g key={k.nama} className={n === i ? "anak kini" : "anak"}>
-            <path d={`M${n * lw + 1},${dasar}V${dasar - t + 4}q0,-4 4,-4H${(n + 1) * lw - 5}q4,0 4,4V${dasar}Z`} fill={n === i ? k.warna : "var(--anak)"} />
-            <text x={n * lw + lw / 2} y={dasar + 18} textAnchor="middle" className="nama">{k.nama}</text>
-            <text x={n * lw + lw / 2} y={dasar + 35} textAnchor="middle" className="harga">
-              {n === 0 ? `di bawah ${rpRingkas(gk)}` : `mulai ${rpRingkas(gk * k.dari)}`}</text>
-          </g>
-        );
-      })}
-      <motion.g initial={false} animate={{ x, y }} transition={{ type: "spring", stiffness: 120, damping: 16 }}>
-        <circle cy={-35} r={8} className="orang" /><path d="M-10,0v-13q0,-10 10,-10t10,10v13z" className="orang" />
-      </motion.g>
-    </svg>
+    <ol className="tangga" aria-label={`Posisi: ${KELAS[i].nama}, ${kali(rasio)} garis kemiskinan`}>
+      {KELAS.map((k, n) => (
+        <li key={k.nama} aria-current={n === i ? "step" : undefined}>
+          <span className="anak" style={{ "--naik": n + 1 } as React.CSSProperties}>
+            {n === i && <motion.svg layoutId="penghuni" viewBox="-12 -40 24 41" width="24" height="41" aria-hidden transition={{ type: "spring", stiffness: 200, damping: 24 }}><path d={SOSOK} /></motion.svg>}
+            <i />
+          </span>
+          <b>{k.nama}</b>
+          <span className="harga">{n === 0 ? `di bawah ${rpRingkas(gk)}` : `mulai ${rpRingkas(gk * k.dari)}`}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -80,8 +74,8 @@ export default function HalCukup() {
   return (
     <>
       <Kepala judul="Cukupkah penghasilanmu untuk hidup di Jogja?">Isi penghasilan, jumlah orang di rumah, dan tempat tinggal. Hasilnya dihitung dari angka BPS terbaru.</Kepala>
-      <div className="dua-kolom hitung">
-        <section className="panel isian" aria-label="Isian">
+      <div className="kalkulator">
+        <section className="isian" aria-label="Isian">
           <div className="isi-gaji">
             <label htmlFor="gaji">Penghasilan rumah tangga per bulan</label>
             <div className="input-rp"><span>Rp</span>
@@ -94,18 +88,25 @@ export default function HalCukup() {
           <div><span className="label">Tinggal di <b>{wilayah}</b></span><PetaPilih /></div>
         </section>
 
-        <section className="vonis" aria-live="polite">
+        <section className="label-jawaban vonis" aria-live="polite">
           <div className="vonis-atas">
-            <motion.p key={p.kelas.vonis} className="besar" initial={{ opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.35 }}>{p.kelas.vonis}.</motion.p>
-            <button className="tombol halus" onClick={bagikan}>{disalin ? <Check size={16} /> : <Share2 size={16} />}{disalin ? "Tautan disalin" : "Bagikan"}</button>
+            <p className="besar">{p.kelas.vonis}.</p>
+            <div className="bagikan"><button className="tombol" onClick={bagikan}>{disalin ? <Check size={16} /> : <Share2 size={16} />}{disalin ? "Tautan disalin" : "Bagikan"}</button>
+              {sumberGaji === "sendiri" && <small>Tautannya memuat angka penghasilanmu.</small>}</div>
           </div>
           <p className="penjelas">Tiap orang di rumahmu mendapat <b>{rp(p.per)}</b> sebulan. Garis kemiskinan {wilayah} adalah <b>{rp(p.gk)}</b> per orang ({p.thGk}). {p.kelas.arti}</p>
-          <Tangga rasio={p.rasio} gk={p.gk} />
+          <Lembaran per={p.per} gk={p.gk} orang={orang} />
+        </section>
+      </div>
+
+      <section className="blok posisi">
+        <div><h2>Posisimu di tangga kesejahteraan</h2>
           <p className="langkah">{kurang > 0
             ? <>Supaya aman dari risiko jatuh miskin, rumah tangga {orang} orang perlu <b>{rp(aman)}</b> sebulan. Masih kurang <b>{rp(kurang)}</b>.</>
             : <>Batas aman untuk {orang} orang adalah <b>{rp(aman)}</b> sebulan. Kamu punya ruang <b>{rp(-kurang)}</b> di atasnya.</>}</p>
-        </section>
-      </div>
+          <p className="redup kecil">Angka di bawah tiap anak tangga adalah uang per orang per bulan di {wilayah}.</p></div>
+        <Tangga rasio={p.rasio} gk={p.gk} />
+      </section>
 
       <section className="blok">
         <h2>Bagaimana kalau tinggal di wilayah lain?</h2>

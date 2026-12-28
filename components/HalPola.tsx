@@ -5,6 +5,7 @@ import { angka, daftar, rp, rpRingkas } from "@/lib/format";
 import { hubungan, klaster, potong, skala, type Simpul } from "@/lib/statistik";
 import { useSitus } from "@/lib/konteks";
 import { WILAYAH, type Kode, type Wilayah } from "@/lib/tabel";
+import { SERI } from "@/lib/warna";
 import { Geser, Kepala } from "./Bagian";
 import { sumbuRapi, useLebar } from "./Garis";
 
@@ -77,7 +78,7 @@ function Titik({ x, y, titik, abai, setAbai, garis }: { x: K; y: K; titik: { w: 
   );
 }
 
-const WARNA = ["#0f7a5a", "#d97706", "#2f6fdb", "#c43d6b"];
+const WARNA = SERI;
 
 function Pohon({ akar, kelompok, garis }: { akar: Simpul; kelompok: Simpul[]; garis: number }) {
   const [ref, w] = useLebar<HTMLDivElement>();
@@ -85,13 +86,13 @@ function Pohon({ akar, kelompok, garis }: { akar: Simpul; kelompok: Simpul[]; ga
   const urut = akar.anggota, tinggi = akar.tinggi * 1.06;
   const X = (h: number) => kiri + (h / tinggi) * (w - kiri - 14), Y = (i: number) => atas + ((i + 0.5) / urut.length) * (H - atas - bawah);
   const garisan: { d: string; warna: string }[] = [];
-  const warnaDari = (s: Simpul) => { const i = kelompok.findIndex((g) => s.anggota.every((a) => g.anggota.includes(a))); return i < 0 ? "#8fa398" : WARNA[i]; };
+  const warnaDari = (s: Simpul) => { const i = kelompok.findIndex((g) => s.anggota.every((a) => g.anggota.includes(a))); return i < 0 ? "#8390ad" : WARNA[i]; };
   const gambar = (s: Simpul): number => {
     if (!s.kiri) return Y(urut.indexOf(s.anggota[0]));
     const a = gambar(s.kiri), b = gambar(s.kanan!), c = warnaDari(s);
     garisan.push({ d: `M${X(s.tinggi)},${a}V${b}`, warna: c });
-    garisan.push({ d: `M${X(s.kiri.tinggi)},${a}H${X(s.tinggi)}`, warna: s.kiri.kiri || c === "#8fa398" ? warnaDari(s.kiri) : c });
-    garisan.push({ d: `M${X(s.kanan!.tinggi)},${b}H${X(s.tinggi)}`, warna: s.kanan!.kiri || c === "#8fa398" ? warnaDari(s.kanan!) : c });
+    garisan.push({ d: `M${X(s.kiri.tinggi)},${a}H${X(s.tinggi)}`, warna: s.kiri.kiri || c === "#8390ad" ? warnaDari(s.kiri) : c });
+    garisan.push({ d: `M${X(s.kanan!.tinggi)},${b}H${X(s.tinggi)}`, warna: s.kanan!.kiri || c === "#8390ad" ? warnaDari(s.kanan!) : c });
     return (a + b) / 2;
   };
   gambar(akar);
@@ -154,7 +155,7 @@ export default function HalPola() {
         </section>
         <section aria-live="polite">
           {h && semua && <>
-            <p className="jawaban">{Math.abs(h.r) < 0.4 ? `${UKURAN[x].nama} dan ${UKURAN[y].nama.toLowerCase()} hampir tidak bergerak bersama.` : `Makin tinggi ${UKURAN[x].nama.toLowerCase().replace("ipm", "IPM")}, makin ${h.r > 0 ? "tinggi" : "rendah"} ${UKURAN[y].nama.toLowerCase().replace("ipm", "IPM")}.`}</p>
+            <div className="label-jawaban"><p className="jawaban">{Math.abs(h.r) < 0.4 ? `${UKURAN[x].nama} dan ${UKURAN[y].nama.toLowerCase()} hampir tidak bergerak bersama.` : `Makin tinggi ${UKURAN[x].nama.toLowerCase().replace("ipm", "IPM")}, makin ${h.r > 0 ? "tinggi" : "rendah"} ${UKURAN[y].nama.toLowerCase().replace("ipm", "IPM")}.`}</p></div>
             <dl className="ukur">
               <div><dt>Kekuatan hubungan</dt><dd><b>{kuat(h.r)}</b> ({skor(h.r)} dari skala −1 sampai 1)</dd></div>
               <div><dt>Mungkinkah hanya kebetulan?</dt><dd><b>{nyata ? "kecil kemungkinannya" : "masih mungkin"}</b>. Kalau sebenarnya tidak ada hubungan, pola sekuat ini muncul {h.p < 0.01 ? "kurang dari 1" : `sekitar ${kali}`} dari 100 kali.</dd></div>

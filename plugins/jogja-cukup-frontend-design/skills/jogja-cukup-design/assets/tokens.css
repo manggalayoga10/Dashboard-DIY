@@ -1,37 +1,23 @@
-/* Jogja Cukup? tokens. Same names and values as app/globals.css. */
+/* Jogja Cukup? tokens. Same names and values as app/globals.css and lib/warna.ts. */
 :root {
-  /* frame and actions */
-  --hutan: #0c3b2e;       /* forest: frame, primary button, selected state */
-  --hutan-tua: #072219;   /* dark end of the frame gradient */
-  --hutan-muda: #15533f;  /* primary button hover */
-  --daun: #0f7a5a;        /* leaf: links, sliders, first chart series */
-  --kunyit: #f2b431;      /* turmeric: focus ring, progress on forest */
+  --kuning: #ffd02e;       /* the answer; nothing else */
+  --biru: #1d55b0;         /* wages, and anything the visitor controls */
+  --biru-tua: #123a7f;
+  --merah: #cf3350;        /* needs and poverty */
+  --tinta: #16224a;        /* text, main button */
+  --redup: #4d5a80;        /* secondary text */
+  --kertas: #ffffff;
+  --alas: #edf1f9;         /* input areas, forecast region */
+  --garis: #d6deed;        /* dividers */
+  --bingkai: #a9b6d1;      /* control borders */
+  --latar-orang: #cbd5e8;  /* inactive figures and shapes */
+  --kuning-tua: #e2af0c;   /* inactive figures on yellow */
 
-  /* surfaces */
-  --lembar: #ffffff;      /* the sheet content sits on */
-  --panel: #eff5f1;       /* input and control areas */
-  --garis: #dfe8e2;       /* dividers */
-  --anak: #d9e4dd;        /* inactive chart shapes */
+  --huruf: "Archivo Variable", system-ui, sans-serif;
 
-  /* text */
-  --tinta: #11231b;       /* main text */
-  --redup: #52645a;       /* secondary text */
+  /* chart series, in this order (checked for color blindness between neighbors) */
+  --seri-1: #1d55b0; --seri-2: #cf3350; --seri-3: #c98500; --seri-4: #8a56c2; --seri-5: #12936f;
 
-  /* type */
-  --judul: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --badan: "Instrument Sans Variable", system-ui, sans-serif;
-
-  /* welfare classes: only for this meaning, always with a text label */
-  --kelas-miskin: #b23a2e;
-  --kelas-rentan: #d9822b;
-  --kelas-menuju: #a3a83a;
-  --kelas-menengah: #3f8f63;
-  --kelas-atas: #0f5a41;
-
-  /* chart series, used in this order */
-  --seri-1: #0f7a5a;
-  --seri-2: #d97706;
-  --seri-3: #2f6fdb;
-  --seri-4: #c43d6b;
-  --seri-5: #8a63d2;
+  /* welfare classes, light to dark: poorer to richer */
+  --kelas-miskin: #8bb0ea; --kelas-rentan: #6590dc; --kelas-menuju: #3f72c8; --kelas-menengah: #1d55b0; --kelas-atas: #123a7f;
 }

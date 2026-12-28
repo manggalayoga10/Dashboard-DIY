@@ -23,9 +23,9 @@ Jogja Cukup? answers one question from official BPS statistics: is a household's
 ## What makes it recognizable
 
 1. **The answer comes first, in words.** "Belum cukup." is the largest thing on the main screen, not a number. The figures that explain it follow in a sentence.
-2. **A white sheet on a forest frame.** The dark green gradient belongs to the frame around the content. The active menu item joins the sheet as a tab.
-3. **Statistics drawn as things.** Welfare classes are a staircase with a person standing on it; a percentage is 100 people; a budget is a quota you hand out.
-4. **Color that means something.** Red to green is reserved for the welfare classes. Everything else stays green, white and ink.
+2. **Yellow is the answer.** Like a shop price label, one yellow block per screen carries the conclusion. Yellow appears nowhere else, except a thin rule beside "Lalu apa?".
+3. **Statistics drawn as things.** Income is a stack of rupiah notes per person, in the colors of the real denominations; welfare classes are a staircase; a percentage is 100 people; a quota is 40 figures.
+4. **Color that means something.** Blue is wages and whatever the visitor controls. Red is needs and poverty. Never use red and green for bad and good: the words and the line on the chart say that.
 
 Spend boldness on the answer or on the drawn object, one per screen. Keep the rest quiet.
 
@@ -53,7 +53,7 @@ These are signs of a generic page, and none belong to this brand:
 - All-caps or letter-spaced labels above headings, and numbered markers on content that is not a sequence.
 - One word in a heading set in another color or italic.
 - Metadata joined with middle dots, arrows added to link text, and monospace for small labels.
-- Gradients inside the content area.
+- Gradients anywhere, and tinted cards around content that is neither an input nor the answer.
 - Cream backgrounds with serif headings, or near-black with one neon accent.
 - Batik, wayang, Tugu or temple motifs as decoration. Use a local reference only when it carries information, as the district map does.
 - Fade-and-rise entrances on every section.
@@ -61,7 +61,7 @@ These are signs of a generic page, and none belong to this brand:
 ## Quality floor
 
 - Works from 360px wide with no sideways page scroll.
-- Everything works by keyboard, with the turmeric focus ring visible.
+- Everything works by keyboard, with the blue focus ring visible.
 - Text contrast is at least 4.5:1. Color is never the only signal.
 - Reduced motion is respected.
 - Keep CSS specificity flat, so section and element rules do not cancel each other's spacing.

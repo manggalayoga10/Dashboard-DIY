@@ -5,11 +5,13 @@ import { ArrowRight, Eye, RotateCcw } from "lucide-react";
 import { angka, rp } from "@/lib/format";
 import { useSitus, type DataSitus } from "@/lib/konteks";
 import type { Titik } from "@/lib/tabel";
+import { SERI } from "@/lib/warna";
 import { Kepala } from "./Bagian";
 import { useLebar } from "./Garis";
 
 type Soal = { tanya: string; titik: Titik[]; max: number; format: (n: number) => string; sumbu: (n: number) => string; langkah: number };
 const LIHAT = 3;
+const DATA = SERI[0], TEBAK = SERI[2];
 
 function soalDari(d: DataSitus): Soal[] {
   const pct = (n: number) => `${angka(n, 1)}%`, pct0 = (n: number) => `${angka(n, n % 1 ? 1 : 0)}%`, jt = (n: number) => `${angka(n / 1e6, 1)} jt`, rb = (n: number) => `${angka(n / 1000)} rb`;
@@ -70,19 +72,19 @@ function Papan({ soal, onSelesai }: { soal: Soal; onSelesai: (skor: number) => v
           {[0, 0.25, 0.5, 0.75, 1].map((k) => <g key={k}><line x1={m.k} x2={w - m.ka} y1={Y(k * soal.max)} y2={Y(k * soal.max)} className="kisi" /><text x={m.k - 8} y={Y(k * soal.max) + 4} textAnchor="end" className="sumbu">{soal.sumbu(k * soal.max)}</text></g>)}
           {titik.map((p, i) => (w > 480 || (titik.length - 1 - i) % 2 === 0) && <text key={p[0]} x={X(i)} y={H - 8} textAnchor="middle" className="sumbu">{p[0]}</text>)}
           {!buka && terakhir < LIHAT && <text x={(X(LIHAT - 1) + X(titik.length - 1)) / 2} y={H / 2} textAnchor="middle" className="ajakan">Gambar lanjutannya di sini</text>}
-          <path d={jalur(tebak)} fill="none" stroke="#d97706" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={buka ? "2 7" : undefined} />
-          <path d={jalur(nyata.map((n, i) => (i < LIHAT ? n : null)))} fill="none" stroke="#0f7a5a" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-          {buka && <motion.path d={jalur(nyata)} fill="none" stroke="#0f7a5a" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: LIHAT / titik.length }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, ease: "easeInOut" }} />}
-          <circle cx={X(LIHAT - 1)} cy={Y(nyata[LIHAT - 1])} r={6} fill="#0f7a5a" className="cincin" />
-          {terakhir >= LIHAT && !buka && <circle cx={X(terakhir)} cy={Y(tebak[terakhir]!)} r={7} fill="#d97706" className="cincin" />}
+          <path d={jalur(tebak)} fill="none" stroke={TEBAK} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={buka ? "2 7" : undefined} />
+          <path d={jalur(nyata.map((n, i) => (i < LIHAT ? n : null)))} fill="none" stroke={DATA} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+          {buka && <motion.path d={jalur(nyata)} fill="none" stroke={DATA} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: LIHAT / titik.length }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, ease: "easeInOut" }} />}
+          <circle cx={X(LIHAT - 1)} cy={Y(nyata[LIHAT - 1])} r={6} fill={DATA} className="cincin" />
+          {terakhir >= LIHAT && !buka && <circle cx={X(terakhir)} cy={Y(tebak[terakhir]!)} r={7} fill={TEBAK} className="cincin" />}
           {terakhir >= LIHAT && !buka && <text x={X(terakhir) + (terakhir > titik.length - 3 ? -12 : 12)} y={Y(tebak[terakhir]!) - 12} textAnchor={terakhir > titik.length - 3 ? "end" : "start"} className="nilai-tebak">{soal.format(tebak[terakhir]!)}</text>}
         </svg>
       </div>
-      <ul className="legenda"><li><i style={{ background: "#0f7a5a" }} />Data BPS</li><li><i style={{ background: "#d97706" }} />Tebakanmu</li></ul>
+      <ul className="legenda"><li><i style={{ background: DATA }} />Data BPS</li><li><i style={{ background: TEBAK }} />Tebakanmu</li></ul>
       <div className="tebak-bawah" aria-live="polite">
         {buka ? (
-          <div><p className="jawaban">Skormu {skor} dari 100.</p>
-            <p className="redup">Angka {ujung[0]} yang sebenarnya {soal.format(ujung[1])}. Tebakanmu {soal.format(tebak[tebak.length - 1]!)}, {arah} dari kenyataan. Rata-rata melesetmu {angka(meleset * 100)}%.</p></div>
+          <div className="label-jawaban"><p className="jawaban">Skormu {skor} dari 100.</p>
+            <p>Angka {ujung[0]} yang sebenarnya {soal.format(ujung[1])}. Tebakanmu {soal.format(tebak[tebak.length - 1]!)}, {arah} dari kenyataan. Rata-rata melesetmu {angka(meleset * 100)}%.</p></div>
         ) : <p className="redup">Data sampai {titik[LIHAT - 1][0]} sudah terlihat. {penuh ? "Tebakan lengkap, silakan buka jawabannya." : `Tarik garis sampai ${ujung[0]}.`}</p>}
         <div className="aksi">
           {!buka && <button className="tombol halus" disabled={terakhir < LIHAT} onClick={() => setTebak(titik.map((p, i) => (i < LIHAT ? p[1] : null)))}><RotateCcw size={16} />Ulangi</button>}

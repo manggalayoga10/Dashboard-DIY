@@ -5,23 +5,26 @@ import { nilaiPada } from "@/lib/hitung";
 import { angka } from "@/lib/format";
 import { useSitus } from "@/lib/konteks";
 import { WILAYAH, type WilayahDIY } from "@/lib/tabel";
-import { Geser, Kepala } from "./Bagian";
+import { BUTUH, UPAH } from "@/lib/warna";
+import { Geser, Kepala, SOSOK } from "./Bagian";
+import { useLebar } from "./Garis";
 
 const TOPIK = {
-  p0: { label: "Hidup dalam kemiskinan", siapa: "100 warga", kalimat: (n: number, w: string) => `${n} dari 100 warga ${w} hidup miskin`, warna: "#b23a2e" },
-  tpt: { label: "Mencari kerja tapi belum dapat", siapa: "100 orang yang bekerja atau mencari kerja", kalimat: (n: number, w: string) => `${n} dari 100 orang di ${w} yang siap bekerja belum dapat kerja`, warna: "#2f6fdb" },
+  p0: { label: "Hidup dalam kemiskinan", siapa: "100 warga", kalimat: (n: number, w: string) => `${n} dari 100 warga ${w} hidup miskin`, warna: BUTUH },
+  tpt: { label: "Mencari kerja tapi belum dapat", siapa: "100 orang yang bekerja atau mencari kerja", kalimat: (n: number, w: string) => `${n} dari 100 orang di ${w} yang siap bekerja belum dapat kerja`, warna: UPAH },
 } as const;
 
 function Orang({ jumlah, warna, besar }: { jumlah: number; warna: string; besar?: boolean }) {
+  const [ref, w] = useLebar<HTMLDivElement>();
+  const kolom = !besar ? 10 : w < 600 ? 20 : 25;
   return (
-    <svg viewBox="0 0 200 220" className={besar ? "kerumunan besar-k" : "kerumunan"} aria-hidden>
+    <div ref={ref}><svg viewBox={`0 0 ${kolom * 24} ${(100 / kolom) * 44}`} className={besar ? "kerumunan besar-k" : "kerumunan"} aria-hidden>
       {Array.from({ length: 100 }, (_, i) => {
         // diisi dari baris paling bawah
-        const x = (i % 10) * 20 + 10, y = 220 - Math.floor(i / 10) * 22 - 2;
-        return <g key={i} transform={`translate(${x},${y})`} fill={i < jumlah ? warna : "var(--sepi)"} style={{ transition: "fill .45s", transitionDelay: `${(i % 10) * 15}ms` }}>
-          <circle cy={-15} r={3.6} /><path d="M-5,0v-5q0,-5 5,-5t5,5v5z" /></g>;
+        const x = (i % kolom) * 24 + 12, y = (100 / kolom - Math.floor(i / kolom)) * 44 - 3;
+        return <g key={i} transform={`translate(${x},${y})`} fill={i < jumlah ? warna : "var(--latar-orang)"} style={{ transition: "fill .45s", transitionDelay: `${(i % kolom) * 12}ms` }}><path d={SOSOK} /></g>;
       })}
-    </svg>
+    </svg></div>
   );
 }
 
@@ -55,11 +58,11 @@ export default function HalWarga() {
         </div>
       </div>
       <div className="warga">
-        <section className="panel warga-utama">
-          <Orang jumlah={Math.round(n("DIY"))} warna={t.warna} besar />
-          <div><p className="tahun-besar">{th}</p>
+        <section className="label-jawaban warga-utama">
+          <div className="warga-teks"><p className="tahun-besar">{th}</p><div>
             <p className="jawaban">{t.kalimat(Math.round(n("DIY")), "DIY")}.</p>
-            <p className="redup">Angka persisnya {angka(n("DIY"), 2)}%.{i > 0 && ` ${beda < 0 ? "Turun" : "Naik"} ${angka(Math.abs(beda), 2)} poin sejak ${tahun[0]}.`} Tertinggi pada {puncak[0]}: {angka(puncak[1], 2)}%.</p></div>
+            <p>Angka persisnya {angka(n("DIY"), 2)}%.{i > 0 && ` ${beda < 0 ? "Turun" : "Naik"} ${angka(Math.abs(beda), 2)} poin sejak ${tahun[0]}.`} Tertinggi pada {puncak[0]}: {angka(puncak[1], 2)}%.</p></div></div>
+          <Orang jumlah={Math.round(n("DIY"))} warna={t.warna} besar />
         </section>
         <section className="warga-lima" aria-label="Per wilayah">
           {urut.map((w) => <figure key={w}><Orang jumlah={Math.round(n(w))} warna={t.warna} /><figcaption><b>{w}</b><span>{Math.round(n(w))} dari 100 ({angka(n(w), 2)}%)</span></figcaption></figure>)}

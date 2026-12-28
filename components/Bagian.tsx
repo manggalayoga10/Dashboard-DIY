@@ -5,6 +5,9 @@ import { WILAYAH, type Wilayah } from "@/lib/tabel";
 import { useSitus } from "@/lib/konteks";
 import type { ReactNode } from "react";
 
+/** Sosok orang; titik nol ada di telapak kaki, tinggi 38. */
+export const SOSOK = "M0,-38a8,8 0 1,1 -.01,0zM-10,0v-10q0,-10 10,-10t10,10v10z";
+
 export function Kepala({ judul, children }: { judul: string; children: ReactNode }) {
   return <header className="kepala"><h1>{judul}</h1><p>{children}</p></header>;
 }
@@ -32,7 +35,7 @@ export function PetaPilih() {
           onClick={() => setWilayah(w)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setWilayah(w))} />
       ))}
       {WILAYAH.map((w) => w === "Kota Yogyakarta"
-        ? <text key={w} x={pusat[w][0] + 16} y={pusat[w][1] + 4} className="kota" onClick={() => setWilayah(w)}>{PENDEK[w]}</text>
+        ? <text key={w} x={pusat[w][0] + 16} y={pusat[w][1] + 4} className="kota" aria-hidden onClick={() => setWilayah(w)}>{PENDEK[w]}</text>
         : <text key={w} x={pusat[w][0]} y={pusat[w][1] + 4} className={w === wilayah ? "pilih" : ""} textAnchor="middle">{PENDEK[w]}</text>)}
     </svg>
   );

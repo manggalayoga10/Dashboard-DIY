@@ -6,7 +6,7 @@ import { akhir, bagiKuota, keadaan, type Keadaan, type Kuota } from "@/lib/hitun
 import { angka } from "@/lib/format";
 import { useSitus } from "@/lib/konteks";
 import { WILAYAH, type Wilayah } from "@/lib/tabel";
-import { Kepala } from "./Bagian";
+import { Kepala, SOSOK } from "./Bagian";
 
 const TOTAL = 40;
 const CARA = [
@@ -41,8 +41,8 @@ export default function HalGubernur() {
         <section className="blok rapat">
           <div className="saring"><div className="tombol-grup" role="group" aria-label="Cara membagi cepat">{CARA.map((c) => <button key={c.k} aria-pressed={WILAYAH.every((w) => hasil.find((h) => h.k === c.k)!.q[w] === kuota[w])} onClick={() => setKuota(bagiKuota(c.k, TOTAL, k))}>{c.label}</button>)}</div>
             <button className="tombol halus" disabled={!pakai} onClick={() => setKuota(nol)}>Kosongkan</button></div>
-          <p className="kuota-sisa" aria-live="polite">Sisa kuota <b>{sisa} ribu orang</b></p>
-          <div className="kuota-rel" aria-hidden><motion.span animate={{ width: `${(sisa / TOTAL) * 100}%` }} initial={false} /></div>
+          <p className="kuota-sisa" aria-live="polite">Sisa kuota <b>{sisa} ribu orang</b><span className="redup"> (satu sosok mewakili seribu orang)</span></p>
+          <svg className="kuota-orang" viewBox={`0 0 ${TOTAL * 24} 42`} aria-hidden>{Array.from({ length: TOTAL }, (_, i) => <path key={i} d={SOSOK} transform={`translate(${i * 24 + 12},40)`} className={i < sisa ? "" : "pergi"} />)}</svg>
           <div className="wilayah-kuota">
             {WILAYAH.map((w) => {
               const a = persenDi(nol, w), b = persenDi(kuota, w);
@@ -66,12 +66,12 @@ export default function HalGubernur() {
           </div>
           <p className="redup">Panjang batang adalah persentase warga miskin. Bayangan abu-abu adalah keadaan {th}. Garis putus-putus menandai 10%.</p>
         </section>
-        <aside className="panel gelap" aria-live="polite">
+        <aside className="label-jawaban akibat" aria-live="polite">
           <h2>Akibat keputusanmu</h2>
           <dl>
-            <div><dt>Kemiskinan DIY</dt><dd>{angka(diySesudah, 2)}%<small>dari {angka(akhir(p0.DIY)[1], 2)}%</small></dd></div>
-            <div><dt>Jarak wilayah terbaik dan terburuk</dt><dd>{angka(jarak(kuota), 1)} poin<small>dari {angka(jarak(nol), 1)} poin</small></dd></div>
-            <div><dt>Wilayah di bawah 10%</dt><dd>{bawah10(kuota)} dari 5<small>dari {bawah10(nol)}</small></dd></div>
+            <div><dt>Kemiskinan DIY</dt><dd>{angka(diySesudah, 2)}%<small>{pakai ? `dari ${angka(akhir(p0.DIY)[1], 2)}%` : "belum berubah"}</small></dd></div>
+            <div><dt>Jarak wilayah terbaik dan terburuk</dt><dd>{angka(jarak(kuota), 1)} poin<small>{pakai ? `dari ${angka(jarak(nol), 1)} poin` : "belum berubah"}</small></dd></div>
+            <div><dt>Wilayah di bawah 10%</dt><dd>{bawah10(kuota)} dari 5<small>{pakai ? `sebelumnya ${bawah10(nol)}` : "belum berubah"}</small></dd></div>
           </dl>
         </aside>
       </div>

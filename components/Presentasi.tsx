@@ -18,7 +18,7 @@ export default function Presentasi({ tutup }: { tutup: () => void }) {
   const kalah = WILAYAH.filter((w) => { const x = balapan(umk[w]!, gk[w]!); return x.b > x.a; });
   const langkah: Langkah[] = [
     { hal: "cukup", w: kota, orang: 4, gaji: "umk", judul: "Mulai dari satu keluarga", teks: `Satu upah minimum ${kota} ${thU} dibagi empat orang menjadi ${rp(u / 4)} per orang. Garis kemiskinannya ${rp(g)}, jadi ${u / 4 < g ? "belum cukup" : "sudah lewat"}.` },
-    { hal: "cukup", w: kota, orang: 4, gaji: "umk2", judul: "Kalau dua orang bekerja", teks: "Dengan dua upah minimum, keluarga yang sama naik anak tangga. Coba ganti dengan penghasilan dari penonton." },
+    { hal: "cukup", w: kota, orang: 4, gaji: "umk2", judul: "Kalau dua orang bekerja", teks: "Dengan dua upah minimum, tumpukan uang tiap orang di keluarga yang sama jadi dua kali lipat. Coba ganti dengan penghasilan dari penonton." },
     { hal: "waktu", w: kota, orang: 4, judul: "Lihat ke depan", teks: `Sejak ${b.dari}, kebutuhan dasar di kota naik ${persen(b.b)} dan upah naik ${persen(b.a)}. ${kalah.length === 1 ? `Hanya di ${kalah[0]} kebutuhan naik lebih cepat dari upah.` : kalah.length ? `Hal serupa terjadi di ${daftar(kalah)}.` : "Upah masih menang di semua wilayah."}` },
     { hal: "warga", judul: "Bayangkan 100 orang", teks: `Sekarang ${Math.round(akhir(p0.DIY)[1])} dari 100 warga DIY hidup miskin. Tekan Putar untuk melihat perjalanannya, termasuk saat pandemi.` },
     { hal: "pola", judul: "Pola yang mengejutkan", teks: "Tanya penonton: apakah wilayah miskin lebih banyak penganggurnya? Lihat titik-titiknya, lalu ingatkan bahwa berhubungan belum tentu menjadi sebab." },

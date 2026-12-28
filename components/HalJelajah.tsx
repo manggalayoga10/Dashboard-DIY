@@ -4,11 +4,12 @@ import { Download, ExternalLink, Search } from "lucide-react";
 import { angka } from "@/lib/format";
 import { linkTabel, type Tabel } from "@/lib/tabel";
 import type { HasilCari } from "@/lib/bps";
+import { SERI } from "@/lib/warna";
 import { Kepala } from "./Bagian";
 import Garis from "./Garis";
 
 const IDE = ["penduduk", "kemiskinan", "upah", "pengangguran", "PDRB", "pengeluaran", "wisatawan", "padi"];
-const WARNA = ["#0f7a5a", "#d97706", "#2f6fdb", "#c43d6b", "#8a63d2"];
+const WARNA = SERI;
 const URUT_BULAN = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
 type Asal = "langsung" | "cadangan";
 
@@ -77,7 +78,7 @@ export default function HalJelajah() {
   useEffect(() => {
     const c = new AbortController();
     setHasil(null);
-    fetch(`/api/cari?q=${encodeURIComponent(cari)}`, { signal: c.signal }).then((r) => r.json()).then(setHasil)
+    fetch(`/api/cari?q=${encodeURIComponent(cari)}`, { signal: c.signal }).then((r) => r.json()).then((j) => { setHasil(j); setBuka((b) => b ?? j.hasil[0]?.id ?? null); })
       .catch((e) => { if (e.name !== "AbortError") setHasil({ asal: "cadangan", hasil: [], sebab: "Pencarian gagal. Periksa sambungan internet lalu coba lagi." }); });
     return () => c.abort();
   }, [cari]);

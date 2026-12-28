@@ -6,11 +6,11 @@ export const nilaiPada = (s: Titik[] | undefined, th: number) => s?.find((p) => 
 /* ---------- Tangga kesejahteraan: kelipatan garis kemiskinan (dipakai BPS & Bank Dunia) ---------- */
 export type Kelas = { nama: string; dari: number; sampai: number; vonis: string; warna: string; arti: string };
 export const KELAS: Kelas[] = [
-  { nama: "Miskin", dari: 0, sampai: 1, vonis: "Belum cukup", warna: "#b23a2e", arti: "Uangnya belum menutup kebutuhan paling dasar." },
-  { nama: "Rentan", dari: 1, sampai: 1.5, vonis: "Pas-pasan", warna: "#d9822b", arti: "Cukup hari ini, tapi satu musibah saja bisa membuat jatuh miskin." },
-  { nama: "Menuju menengah", dari: 1.5, sampai: 3.5, vonis: "Cukup", warna: "#a3a83a", arti: "Kebutuhan dasar aman dan mulai bisa menabung." },
-  { nama: "Menengah", dari: 3.5, sampai: 17, vonis: "Lega", warna: "#3f8f63", arti: "Punya ruang untuk menabung, sekolah, dan rekreasi." },
-  { nama: "Atas", dari: 17, sampai: Infinity, vonis: "Sangat lega", warna: "#0f5a41", arti: "Jauh di atas kebutuhan dasar." },
+  { nama: "Miskin", dari: 0, sampai: 1, vonis: "Belum cukup", warna: "#8bb0ea", arti: "Uangnya belum menutup kebutuhan paling dasar." },
+  { nama: "Rentan", dari: 1, sampai: 1.5, vonis: "Pas-pasan", warna: "#6590dc", arti: "Cukup hari ini, tapi satu musibah saja bisa membuat jatuh miskin." },
+  { nama: "Menuju menengah", dari: 1.5, sampai: 3.5, vonis: "Cukup", warna: "#3f72c8", arti: "Kebutuhan dasar aman dan mulai bisa menabung." },
+  { nama: "Menengah", dari: 3.5, sampai: 17, vonis: "Lega", warna: "#1d55b0", arti: "Punya ruang untuk menabung, sekolah, dan rekreasi." },
+  { nama: "Atas", dari: 17, sampai: Infinity, vonis: "Sangat lega", warna: "#123a7f", arti: "Jauh di atas kebutuhan dasar." },
 ];
 export const kelasDari = (r: number) => KELAS.find((k) => r < k.sampai) ?? KELAS[KELAS.length - 1];
 

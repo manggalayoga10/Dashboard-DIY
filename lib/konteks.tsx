@@ -47,7 +47,7 @@ export function Penyedia({ awal, children }: { awal: DataSitus; children: ReactN
     history.replaceState(null, "", `?${q}`);
   }, [siap, hal, wilayah, orang, sumberGaji, gajiSendiri]);
 
-  const keHal = useCallback((h: Halaman) => { setHal(h); document.getElementById("lembar")?.scrollTo({ top: 0 }); }, []);
+  const keHal = useCallback((h: Halaman) => { setHal(h); window.scrollTo({ top: 0 }); }, []);
   const setGajiSendiri = useCallback((n: number) => { setGaji(n); setSumberGaji("sendiri"); }, []);
   const isi = useMemo(() => ({ data, memuat, hal, keHal, wilayah, setWilayah, orang, setOrang, sumberGaji, setSumberGaji, gajiSendiri, setGajiSendiri }),
     [data, memuat, hal, keHal, wilayah, orang, sumberGaji, gajiSendiri, setGajiSendiri]);

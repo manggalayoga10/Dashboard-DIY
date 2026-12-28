@@ -1,0 +1,37 @@
+/* Jogja Cukup? tokens. Same names and values as app/globals.css. */
+:root {
+  /* frame and actions */
+  --hutan: #0c3b2e;       /* forest: frame, primary button, selected state */
+  --hutan-tua: #072219;   /* dark end of the frame gradient */
+  --hutan-muda: #15533f;  /* primary button hover */
+  --daun: #0f7a5a;        /* leaf: links, sliders, first chart series */
+  --kunyit: #f2b431;      /* turmeric: focus ring, progress on forest */
+
+  /* surfaces */
+  --lembar: #ffffff;      /* the sheet content sits on */
+  --panel: #eff5f1;       /* input and control areas */
+  --garis: #dfe8e2;       /* dividers */
+  --anak: #d9e4dd;        /* inactive chart shapes */
+
+  /* text */
+  --tinta: #11231b;       /* main text */
+  --redup: #52645a;       /* secondary text */
+
+  /* type */
+  --judul: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --badan: "Instrument Sans Variable", system-ui, sans-serif;
+
+  /* welfare classes: only for this meaning, always with a text label */
+  --kelas-miskin: #b23a2e;
+  --kelas-rentan: #d9822b;
+  --kelas-menuju: #a3a83a;
+  --kelas-menengah: #3f8f63;
+  --kelas-atas: #0f5a41;
+
+  /* chart series, used in this order */
+  --seri-1: #0f7a5a;
+  --seri-2: #d97706;
+  --seri-3: #2f6fdb;
+  --seri-4: #c43d6b;
+  --seri-5: #8a63d2;
+}

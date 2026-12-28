@@ -1,0 +1,11 @@
+{
+  "catatan": "UMK/UMP yang belum masuk tabel 272 di API BPS. Otomatis kalah oleh angka BPS begitu BPS merilisnya.",
+  "sumber": {
+    "2026": { "nama": "Keputusan Gubernur DIY, via detikJogja", "url": "https://www.detik.com/jogja/bisnis/d-8275395/daftar-umk-se-diy-2026" },
+    "2027": { "nama": "Keputusan Gubernur DIY No. 397 Tahun 2026, via ANTARA", "url": "https://www.antaranews.com/berita/5923436/umk-diy-2027-tembus-rp3-juta-ini-daftar-lengkapnya" }
+  },
+  "nilai": {
+    "2026": { "DIY": 2417495, "Kulon Progo": 2504520, "Bantul": 2509001, "Gunungkidul": 2468378, "Sleman": 2624387, "Kota Yogyakarta": 2827593 },
+    "2027": { "DIY": 2725000, "Kulon Progo": 2726300, "Bantul": 2727000, "Gunungkidul": 2726000, "Sleman": 2834658, "Kota Yogyakarta": 3015487 }
+  }
+}

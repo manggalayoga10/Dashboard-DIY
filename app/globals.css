@@ -170,3 +170,16 @@ td a { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap;
   .presentasi { left: 10px; right: 10px; bottom: 10px; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; } .presentasi .aksi { justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- pola tersembunyi ---- */
+.pilihan.tanya { margin-bottom: 20px; } .pilihan.tanya button { font-size: .95rem; padding: 9px 14px; }
+.pola { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start; } .pola.mirip { margin-top: 18px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.pilih-xy { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-bottom: 12px; font-size: .93rem; } .pilih-xy label { display: flex; align-items: center; gap: 8px; color: var(--redup); } .pilih-xy select { color: var(--tinta); font-weight: 600; }
+.judul-sumbu { font-size: 13px; font-weight: 650; fill: var(--tinta); } .regresi { stroke: #d97706; stroke-width: 2.5; stroke-linecap: round; }
+.titik { cursor: pointer; outline: none; } .titik .bulat { fill: var(--daun); stroke: var(--lembar); stroke-width: 2; } .titik text { font-size: 13px; font-weight: 600; fill: var(--tinta); paint-order: stroke; stroke: var(--lembar); stroke-width: 4px; stroke-linejoin: round; } .titik:hover .bulat { fill: var(--hutan); } .titik:focus-visible .bulat { stroke: var(--kunyit); stroke-width: 4; } .titik.mati .bulat { fill: var(--lembar); stroke: #8fa398; stroke-dasharray: 3 3; } .titik.mati text { fill: var(--redup); }
+.ukur { margin-top: 14px; } .ukur > div { padding: 11px 0; border-top: 1px solid var(--garis); } .ukur dt { font-size: .88rem; color: var(--redup); } .ukur dd { margin: 2px 0 0; } .dugaan { background: #fdf3dc; border-radius: 14px; padding: 14px 16px; margin-top: 6px; font-size: .97rem; }
+.rapat-t { padding: 0; } .daun { font-size: 13.5px; font-weight: 600; fill: var(--tinta); }
+.kelompok { display: grid; gap: 16px; } .kelompok li { display: flex; gap: 12px; } .kelompok i { width: 14px; height: 14px; border-radius: 4px; margin-top: 4px; flex: none; } .kelompok p { color: var(--redup); margin-top: 3px; } .kelompok .saran { border-top: 1px solid var(--garis); padding-top: 14px; } .kelompok .saran p { color: var(--tinta); }
+.temuan .lalu { color: var(--tinta); font-size: .95rem; } .langkah-data { list-style: none; padding: 0; margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; } .langkah-data li { border-top: 3px solid var(--hutan); padding-top: 11px; } .langkah-data p { color: var(--redup); font-size: .94rem; margin-top: 4px; }
+@media (max-width: 1120px) { .pola, .pola.mirip { grid-template-columns: minmax(0, 1fr); gap: 22px; } .langkah-data { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .langkah-data { grid-template-columns: 1fr; gap: 16px; } }

@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { akhir, kelasDari } from "./hitung";
 import { WILAYAH, type Dataset, type Wilayah } from "./tabel";
 
-export const HALAMAN = ["cukup", "waktu", "warga", "tebak", "gubernur", "jelajah", "sumber"] as const;
+export const HALAMAN = ["cukup", "waktu", "warga", "pola", "tebak", "gubernur", "jelajah", "sumber"] as const;
 export type Halaman = (typeof HALAMAN)[number];
 export type SumberGaji = "umk" | "umk2" | "upah" | "sendiri";
 export type DataSitus = Dataset & { sebab?: string | null };

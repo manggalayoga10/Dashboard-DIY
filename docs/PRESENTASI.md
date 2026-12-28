@@ -1,4 +1,4 @@
-# Naskah presentasi (sekitar 7 menit)
+# Naskah presentasi (sekitar 8 menit)
 
 Angka di bawah memakai data per Desember 2026. Teks di mode presentasi menghitung ulang sendiri kalau data BPS berubah.
 
@@ -8,11 +8,12 @@ Angka di bawah memakai data per Desember 2026. Teks di mode presentasi menghitun
 | 2. Dua orang bekerja | Ganti ke dua upah minimum, lalu minta angka dari penonton | "Dua orang bekerja membuat keluarga ini naik anak tangga." |
 | 3. Ke depan | Mesin Waktu | "Sejak 2018 kebutuhan dasar di kota naik 75%, upah hanya 65%. Itu satu-satunya wilayah yang upahnya kalah." |
 | 4. 100 orang | 100 Warga, tekan Putar | "10 dari 100 warga DIY masih miskin. Puncaknya 2021, saat pandemi." |
-| 5. Penonton menebak | Tebak Data, satu orang maju | "Coba gambar menurut perasaanmu." |
-| 6. Memutuskan | Kursi Gubernur, tekan tiga cara bergantian | "Angka DIY-nya sama, 8,75%. Tapi bagi rata justru memperlebar jurang, dari 7,6 menjadi 8,1 poin." |
-| 7. Data hidup | Jelajah BPS, topik dari penonton | "Ini bukan data yang saya ketik. Ini diambil dari BPS sekarang." |
+| 5. Pola tersembunyi | Pola Tersembunyi, tanya dulu sebelum grafiknya dibahas | "Wilayah miskin justru paling sedikit penganggurnya. Orang yang sangat butuh uang tidak bisa menunggu pekerjaan bagus." |
+| 6. Penonton menebak | Tebak Data, satu orang maju | "Coba gambar menurut perasaanmu." |
+| 7. Memutuskan | Kursi Gubernur, tekan tiga cara bergantian | "Angka DIY-nya sama, 8,75%. Tapi bagi rata justru memperlebar jurang, dari 7,6 menjadi 8,1 poin." |
+| 8. Data hidup | Jelajah BPS, topik dari penonton | "Ini bukan data yang saya ketik. Ini diambil dari BPS sekarang." |
 
-Sebelum mulai, buka *Sumber Data* dan pastikan tertulis "6 dari 6 tabel diambil langsung dari BPS".
+Sebelum mulai, buka *Sumber Data* dan pastikan tertulis "9 dari 9 tabel diambil langsung dari BPS".
 
 ## Pertanyaan yang mungkin muncul
 
@@ -21,6 +22,16 @@ Sebelum mulai, buka *Sumber Data* dan pastikan tertulis "6 dari 6 tabel diambil 
 **Mengapa kota yang paling makmur justru bermasalah?** Persentase miskin di kota memang terendah (5,86%). Tetapi garis kemiskinannya jauh lebih tinggi dan naiknya lebih cepat, sehingga keluarga yang hanya mengandalkan satu upah minimum lebih tertekan di sana.
 
 **Seberapa akurat perkiraannya?** Saat diuji menebak garis kemiskinan 2026 memakai data sampai 2023, melesetnya 0,2% sampai 3,1% di lima wilayah. Tetapi perkiraan sampai 2035 jauh lebih tidak pasti, karena itu ada arsiran.
+
+**Bagian mana yang memakai buku kuliah?** Buka *Sumber Data*, ada tabel bab, metode, dan halamannya. Hitungannya juga ditulis dengan R di `analisis/analisis.R` dan hasilnya sama.
+
+**Datanya hanya lima wilayah, apa korelasinya sah?** Lemah, dan itu ditulis di halamannya. Karena itu ada uji signifikansi (kemiskinan dan pengangguran: r = −0,95, p = 0,011). Kalau Kota Yogyakarta dikeluarkan, arahnya tetap sama (r = −0,92), tetapi p menjadi 0,075 sehingga tidak lagi signifikan pada batas 0,05. Jadi ini petunjuk awal, bukan bukti sebab akibat.
+
+**Berarti kemiskinan mengurangi pengangguran?** Tidak. Buku Bab 3 mengingatkan bahwa korelasi bukan sebab akibat. Penjelasan soal warga yang tidak bisa lama menganggur adalah dugaan yang perlu diteliti lagi.
+
+**Kenapa memakai klaster hierarkis, bukan k-means?** Dengan lima wilayah, pohon menunjukkan urutan kemiripan semuanya dan jumlah kelompok tidak perlu ditentukan di awal. Data diskalakan dulu supaya rupiah tidak mengalahkan persen.
+
+**Kenapa tidak ARIMA penuh?** Datanya tahunan dan hanya 9 sampai 10 titik per wilayah, sedangkan buku Bab 6 mengingatkan data pendek membuat ramalan buruk. Yang diuji adalah bentuk paling sederhana, ARIMA(0,1,0). Untuk garis kemiskinan cara itu sedikit lebih tepat (meleset 1,2% lawan 2,0%), tetapi untuk upah kalah jauh (3,1% lawan 0,9%). Gabungannya, cara yang dipakai grafik paling tepat.
 
 **Garis kemiskinan itu biaya hidup layak?** Bukan. Itu kebutuhan paling dasar. Karena itu dipakai batas aman 1,5 kali garis kemiskinan.
 

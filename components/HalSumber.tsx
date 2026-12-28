@@ -3,13 +3,24 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import umk from "@/data/upah-minimum.json";
 import { daftar, tanggal } from "@/lib/format";
-import { useSitus } from "@/lib/konteks";
+import { useSitus, type Halaman } from "@/lib/konteks";
 import { linkTabel } from "@/lib/tabel";
 import type { Kabar } from "@/lib/bps";
 import { Kepala } from "./Bagian";
 
+const METODE: [string, string, string, Halaman, string][] = [
+  ["1", "Ambil, ubah, muat (ETL)", "Menarik tabel BPS lewat API dan menyatukannya", "jelajah", "Jelajah BPS"],
+  ["2", "Pembersihan data (SFCA)", "Empat langkah di atas", "sumber", "Sumber Data"],
+  ["3", "Korelasi dan uji signifikansi", "Mencari hal yang bergerak bersama", "pola", "Pola Tersembunyi"],
+  ["4", "Regresi linear dan titik berpengaruh", "Garis pada grafik titik, dan mencoba tanpa satu wilayah", "pola", "Pola Tersembunyi"],
+  ["5", "Klaster hierarkis (Ward)", "Mengelompokkan wilayah yang mirip", "pola", "Pola Tersembunyi"],
+  ["6", "Deret waktu", "Perkiraan sampai 2035 dan adu tiga cara menebak", "waktu", "Mesin Waktu"],
+  ["7", "Menceritakan data", "Warna redup untuk latar, warna kuat untuk hal penting", "warga", "100 Warga"],
+  ["8", "Dashboard interaktif", "Penonton mengisi sendiri dan hasilnya langsung berubah", "cukup", "Cukupkah?"],
+];
+
 export default function HalSumber() {
-  const { data, memuat } = useSitus();
+  const { data, memuat, keHal } = useSitus();
   const [kabar, setKabar] = useState<Kabar[]>([]);
   useEffect(() => { fetch("/api/kabar").then((r) => r.json()).then((j) => setKabar(j.kabar ?? [])).catch(() => {}); }, []);
   const n = data.status.filter((s) => s.asal === "langsung").length;
@@ -25,6 +36,24 @@ export default function HalSumber() {
         </table></div>
         {data.umkNonBps.length > 0 && <p className="catatan">Upah minimum {daftar(data.umkNonBps.map(String))} belum ada di tabel BPS, jadi dipakai angka {data.umkNonBps.map((t, i) => { const s = (umk.sumber as Record<string, { nama: string; url: string }>)[t]; return <span key={t}>{i > 0 && " dan "}<a href={s.url} target="_blank" rel="noreferrer">{s.nama}</a></span>; })}. Begitu BPS merilisnya, angka BPS otomatis dipakai.</p>}
       </section>
+      <section className="blok">
+        <h2>Bagaimana data dibersihkan?</h2>
+        <p className="redup">Setiap kali data datang dari BPS, empat langkah ini dijalankan ulang otomatis.</p>
+        <ol className="langkah-data">
+          <li><h3>Diringkas</h3><p>{data.mutu.angka} angka dari {data.status.length} tabel, tahun {data.mutu.dari} sampai {data.mutu.sampai}.</p></li>
+          <li><h3>Diperbaiki</h3><p>{data.mutu.bolong.length ? `Ada ${data.mutu.bolong.length} tahun yang kosong. Dibiarkan kosong, tidak diisi angka karangan.` : "Dicari tahun yang kosong di tengah data. Tidak ditemukan."}</p></li>
+          <li><h3>Diubah</h3><p>Teks menjadi angka dan tahun. PDRB hanya diambil yang memakai harga berlaku.</p></li>
+          <li><h3>Disamakan</h3><p>{data.mutu.nama.length ? `Nama wilayah dibuat seragam: ${data.mutu.nama.join(", ")}.` : "Nama wilayah sudah seragam."}</p></li>
+        </ol>
+      </section>
+      <section className="blok">
+        <h2>Metode yang dipakai</h2>
+        <p className="redup">Mengikuti buku pegangan kuliah <i>Introduction to R for Business Intelligence</i> (Jay Gendron, 2016). Hitungannya dicocokkan dengan program R.</p>
+        <div className="tabel-gulir"><table>
+          <thead><tr><th>Bab</th><th>Metode</th><th>Dipakai untuk</th><th>Halaman</th></tr></thead>
+          <tbody>{METODE.map(([b, m, u, h, n]) => <tr key={b}><td>{b}</td><td><b>{m}</b></td><td>{u}</td><td><button className="tautan rapat-t" onClick={() => keHal(h)}>{n}</button></td></tr>)}</tbody>
+        </table></div>
+      </section>
       {kabar.length > 0 && <section className="blok"><h2>Rilis terbaru BPS DIY</h2><ul className="kabar">{kabar.map((k) => <li key={k.judul}><time>{tanggal(k.tanggal)}</time>{k.tautan ? <a href={k.tautan} target="_blank" rel="noreferrer">{k.judul}</a> : <span>{k.judul}</span>}</li>)}</ul></section>}
       <section className="blok">
         <h2>Arti istilah</h2>
@@ -34,6 +63,9 @@ export default function HalSumber() {
           <div><dt>Batas aman</dt><dd>1,5 kali garis kemiskinan. Di bawah itu, BPS dan Bank Dunia menyebutnya rentan miskin.</dd></div>
           <div><dt>Kelas menengah</dt><dd>Pengeluaran per orang 3,5 sampai 17 kali garis kemiskinan.</dd></div>
           <div><dt>Pengangguran</dt><dd>Orang yang mencari kerja tapi belum mendapatkannya, dibagi semua orang yang bekerja atau mencari kerja.</dd></div>
+          <div><dt>Kualitas hidup (IPM)</dt><dd>Nilai 0 sampai 100 dari umur, pendidikan, dan pengeluaran warga. Makin tinggi makin baik.</dd></div>
+          <div><dt>Ketimpangan (gini)</dt><dd>Nilai 0 sampai 1. Nol berarti pengeluaran semua orang sama, makin besar berarti makin timpang.</dd></div>
+          <div><dt>Nilai ekonomi per orang</dt><dd>PDRB per kapita: nilai barang dan jasa yang dihasilkan wilayah itu dalam setahun, dibagi jumlah penduduk. Bukan gaji warga.</dd></div>
         </dl>
         <p className="catatan">Pembagian kelas mengikuti <a href="https://www.bps.go.id/id/news/2025/05/02/702/memahami-perbedaan-angka-kemiskinan-versibank-dunia-dan-bps.html" target="_blank" rel="noreferrer">penjelasan BPS</a>. Batas wilayah pada peta dari GADM. Ini proyek mata kuliah Business Intelligence, bukan layanan resmi BPS atau Pemda DIY.</p>
       </section>

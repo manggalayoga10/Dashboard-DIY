@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Hourglass, Landmark, Pencil, Presentation, Search, FileCheck2, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Hourglass, Waypoints, Landmark, Pencil, Presentation, Search, FileCheck2, Users, Wallet, type LucideIcon } from "lucide-react";
 import { Penyedia, useSitus, type DataSitus, type Halaman } from "@/lib/konteks";
 import HalCukup from "./HalCukup";
 import HalWaktu from "./HalWaktu";
 import HalWarga from "./HalWarga";
+import HalPola from "./HalPola";
 import HalTebak from "./HalTebak";
 import HalGubernur from "./HalGubernur";
 import HalJelajah from "./HalJelajah";
@@ -16,6 +17,7 @@ const MENU: { h: Halaman; nama: string; ikon: LucideIcon; isi: () => React.React
   { h: "cukup", nama: "Cukupkah?", ikon: Wallet, isi: HalCukup },
   { h: "waktu", nama: "Mesin Waktu", ikon: Hourglass, isi: HalWaktu },
   { h: "warga", nama: "100 Warga", ikon: Users, isi: HalWarga },
+  { h: "pola", nama: "Pola Tersembunyi", ikon: Waypoints, isi: HalPola },
   { h: "tebak", nama: "Tebak Data", ikon: Pencil, isi: HalTebak },
   { h: "gubernur", nama: "Kursi Gubernur", ikon: Landmark, isi: HalGubernur },
   { h: "jelajah", nama: "Jelajah BPS", ikon: Search, isi: HalJelajah },

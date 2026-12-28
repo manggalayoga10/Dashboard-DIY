@@ -1,0 +1,415 @@
+ukuran,wilayah,tahun,nilai
+p0,DIY,2018,12.13
+p0,DIY,2019,11.7
+p0,DIY,2020,12.28
+p0,Kulon Progo,2018,18.3
+p0,Kulon Progo,2019,17.39
+p0,Kulon Progo,2020,18.01
+p0,Bantul,2018,13.43
+p0,Bantul,2019,12.92
+p0,Bantul,2020,13.5
+p0,Gunungkidul,2018,17.12
+p0,Gunungkidul,2019,16.61
+p0,Gunungkidul,2020,17.07
+p0,Sleman,2018,7.65
+p0,Sleman,2019,7.41
+p0,Sleman,2020,8.12
+p0,Kota Yogyakarta,2018,6.98
+p0,Kota Yogyakarta,2019,6.84
+p0,Kota Yogyakarta,2020,7.27
+p0,DIY,2021,12.8
+p0,DIY,2022,11.34
+p0,DIY,2023,11.04
+p0,Kulon Progo,2021,18.38
+p0,Kulon Progo,2022,16.39
+p0,Kulon Progo,2023,15.64
+p0,Bantul,2021,14.04
+p0,Bantul,2022,12.27
+p0,Bantul,2023,11.95
+p0,Gunungkidul,2021,17.69
+p0,Gunungkidul,2022,15.86
+p0,Gunungkidul,2023,15.6
+p0,Sleman,2021,8.64
+p0,Sleman,2022,7.74
+p0,Sleman,2023,7.52
+p0,Kota Yogyakarta,2021,7.69
+p0,Kota Yogyakarta,2022,6.62
+p0,Kota Yogyakarta,2023,6.49
+p0,DIY,2024,10.83
+p0,DIY,2025,10.23
+p0,DIY,2026,9.7
+p0,Kulon Progo,2024,15.62
+p0,Kulon Progo,2025,14.53
+p0,Kulon Progo,2026,13.41
+p0,Bantul,2024,11.66
+p0,Bantul,2025,11.54
+p0,Bantul,2026,10.98
+p0,Gunungkidul,2024,15.18
+p0,Gunungkidul,2025,14.15
+p0,Gunungkidul,2026,13.27
+p0,Sleman,2024,7.46
+p0,Sleman,2025,6.71
+p0,Sleman,2026,6.55
+p0,Kota Yogyakarta,2024,6.26
+p0,Kota Yogyakarta,2025,6.14
+p0,Kota Yogyakarta,2026,5.86
+jml,DIY,2018,460.1
+jml,DIY,2019,448.47
+jml,DIY,2020,475.72
+jml,Kulon Progo,2018,77.72
+jml,Kulon Progo,2019,74.62
+jml,Kulon Progo,2020,78.06
+jml,Bantul,2018,134.84
+jml,Bantul,2019,131.15
+jml,Bantul,2020,138.66
+jml,Gunungkidul,2018,125.76
+jml,Gunungkidul,2019,123.08
+jml,Gunungkidul,2020,127.61
+jml,Sleman,2018,92.04
+jml,Sleman,2019,90.17
+jml,Sleman,2020,99.78
+jml,Kota Yogyakarta,2018,29.75
+jml,Kota Yogyakarta,2019,29.45
+jml,Kota Yogyakarta,2020,31.62
+jml,DIY,2021,506.45
+jml,DIY,2022,454.76
+jml,DIY,2023,448.47
+jml,Kulon Progo,2021,81.14
+jml,Kulon Progo,2022,73.21
+jml,Kulon Progo,2023,70.74
+jml,Bantul,2021,146.98
+jml,Bantul,2022,130.13
+jml,Bantul,2023,128.51
+jml,Gunungkidul,2021,135.33
+jml,Gunungkidul,2022,122.82
+jml,Gunungkidul,2023,122.54
+jml,Sleman,2021,108.93
+jml,Sleman,2022,98.92
+jml,Sleman,2023,97.5
+jml,Kota Yogyakarta,2021,34.07
+jml,Kota Yogyakarta,2022,29.68
+jml,Kota Yogyakarta,2023,29.48
+jml,DIY,2024,445.55
+jml,DIY,2025,425.82
+jml,DIY,2026,408.87
+jml,Kulon Progo,2024,71.48
+jml,Kulon Progo,2025,67.25
+jml,Kulon Progo,2026,62.81
+jml,Bantul,2024,126.93
+jml,Bantul,2025,127.25
+jml,Bantul,2026,122.56
+jml,Gunungkidul,2024,120.41
+jml,Gunungkidul,2025,113.48
+jml,Gunungkidul,2026,107.66
+jml,Sleman,2024,97.94
+jml,Sleman,2025,89.28
+jml,Sleman,2026,88.27
+jml,Kota Yogyakarta,2024,28.79
+jml,Kota Yogyakarta,2025,28.58
+jml,Kota Yogyakarta,2026,27.58
+gk,DIY,2018,409744
+gk,DIY,2019,432026
+gk,DIY,2020,463479
+gk,Kulon Progo,2018,323105
+gk,Kulon Progo,2019,333781
+gk,Kulon Progo,2020,353807
+gk,Bantul,2018,369480
+gk,Bantul,2019,381538
+gk,Bantul,2020,405613
+gk,Gunungkidul,2018,288748
+gk,Gunungkidul,2019,301125
+gk,Gunungkidul,2020,319851
+gk,Sleman,2018,370127
+gk,Sleman,2019,382868
+gk,Sleman,2020,411610
+gk,Kota Yogyakarta,2018,467061
+gk,Kota Yogyakarta,2019,495562
+gk,Kota Yogyakarta,2020,533423
+gk,DIY,2021,482855
+gk,DIY,2022,521673
+gk,DIY,2023,573022
+gk,Kulon Progo,2021,360202
+gk,Kulon Progo,2022,381666
+gk,Kulon Progo,2023,416870
+gk,Bantul,2021,418265
+gk,Bantul,2022,445511
+gk,Bantul,2023,488340
+gk,Gunungkidul,2021,325907
+gk,Gunungkidul,2022,350739
+gk,Gunungkidul,2023,382249
+gk,Sleman,2021,422933
+gk,Sleman,2022,450763
+gk,Sleman,2023,491652
+gk,Kota Yogyakarta,2021,556674
+gk,Kota Yogyakarta,2022,601905
+gk,Kota Yogyakarta,2023,662267
+gk,DIY,2024,602437
+gk,DIY,2025,626363
+gk,DIY,2026,672756
+gk,Kulon Progo,2024,438007
+gk,Kulon Progo,2025,452717
+gk,Kulon Progo,2026,482188
+gk,Bantul,2024,510740
+gk,Bantul,2025,531456
+gk,Bantul,2026,567644
+gk,Gunungkidul,2024,401209
+gk,Gunungkidul,2025,413617
+gk,Gunungkidul,2026,438728
+gk,Sleman,2024,513926
+gk,Sleman,2025,534300
+gk,Sleman,2026,570997
+gk,Kota Yogyakarta,2024,686973
+gk,Kota Yogyakarta,2025,729196
+gk,Kota Yogyakarta,2026,818090
+umk,Kulon Progo,2018,1493250
+umk,Kulon Progo,2019,1613200
+umk,Kulon Progo,2020,1750500
+umk,Bantul,2018,1572150
+umk,Bantul,2019,1649800
+umk,Bantul,2020,1790500
+umk,Gunungkidul,2018,1454200
+umk,Gunungkidul,2019,1571000
+umk,Gunungkidul,2020,1705000
+umk,Sleman,2018,1574550
+umk,Sleman,2019,1701000
+umk,Sleman,2020,1846000
+umk,Kota Yogyakarta,2018,1709150
+umk,Kota Yogyakarta,2019,1848400
+umk,Kota Yogyakarta,2020,2004000
+umk,DIY,2018,1454154
+umk,DIY,2019,1570923
+umk,DIY,2020,1704608
+umk,Kulon Progo,2021,1805000
+umk,Kulon Progo,2022,1904275
+umk,Kulon Progo,2023,2050447
+umk,Bantul,2021,1842460
+umk,Bantul,2022,1916848
+umk,Bantul,2023,2066439
+umk,Gunungkidul,2021,1770000
+umk,Gunungkidul,2022,1900000
+umk,Gunungkidul,2023,2049266
+umk,Sleman,2021,1903500
+umk,Sleman,2022,2001000
+umk,Sleman,2023,2159519
+umk,Kota Yogyakarta,2021,2069530
+umk,Kota Yogyakarta,2022,2153970
+umk,Kota Yogyakarta,2023,2324776
+umk,DIY,2021,1765000
+umk,DIY,2022,1840916
+umk,DIY,2023,1981782
+umk,Kulon Progo,2024,2207737
+umk,Kulon Progo,2025,2351239
+umk,Bantul,2024,2216463
+umk,Bantul,2025,2360533
+umk,Gunungkidul,2024,2188041
+umk,Gunungkidul,2025,2330263
+umk,Sleman,2024,2315976
+umk,Sleman,2025,2466514
+umk,Kota Yogyakarta,2024,2492997
+umk,Kota Yogyakarta,2025,2655041
+umk,DIY,2024,2125898
+umk,DIY,2025,2264080
+tpt,DIY,2018,3.35
+tpt,DIY,2019,3.14
+tpt,DIY,2020,4.57
+tpt,Kulon Progo,2018,1.49
+tpt,Kulon Progo,2019,1.8
+tpt,Kulon Progo,2020,3.71
+tpt,Bantul,2018,2.72
+tpt,Bantul,2019,3.06
+tpt,Bantul,2020,4.06
+tpt,Gunungkidul,2018,2.07
+tpt,Gunungkidul,2019,1.92
+tpt,Gunungkidul,2020,2.16
+tpt,Sleman,2018,4.4
+tpt,Sleman,2019,3.93
+tpt,Sleman,2020,5.09
+tpt,Kota Yogyakarta,2018,6.22
+tpt,Kota Yogyakarta,2019,4.8
+tpt,Kota Yogyakarta,2020,9.16
+tpt,DIY,2021,4.56
+tpt,DIY,2022,4.06
+tpt,DIY,2023,3.69
+tpt,Kulon Progo,2021,3.69
+tpt,Kulon Progo,2022,2.8
+tpt,Kulon Progo,2023,2.4
+tpt,Bantul,2021,4.04
+tpt,Bantul,2022,3.97
+tpt,Bantul,2023,3.78
+tpt,Gunungkidul,2021,2.2
+tpt,Gunungkidul,2022,2.08
+tpt,Gunungkidul,2023,2.09
+tpt,Sleman,2021,5.17
+tpt,Sleman,2022,4.78
+tpt,Sleman,2023,4.47
+tpt,Kota Yogyakarta,2021,9.13
+tpt,Kota Yogyakarta,2022,7.18
+tpt,Kota Yogyakarta,2023,6.07
+tpt,DIY,2024,3.48
+tpt,DIY,2025,3.46
+tpt,DIY,2026,3.33
+tpt,Kulon Progo,2024,2.01
+tpt,Kulon Progo,2025,2.14
+tpt,Kulon Progo,2026,2.08
+tpt,Bantul,2024,3.62
+tpt,Bantul,2025,3.57
+tpt,Bantul,2026,3.51
+tpt,Gunungkidul,2024,2.16
+tpt,Gunungkidul,2025,2.15
+tpt,Gunungkidul,2026,2.19
+tpt,Sleman,2024,4.13
+tpt,Sleman,2025,4.07
+tpt,Sleman,2026,4
+tpt,Kota Yogyakarta,2024,5.8
+tpt,Kota Yogyakarta,2025,5.72
+tpt,Kota Yogyakarta,2026,4.84
+upah,Kulon Progo,2023,2086927
+upah,Bantul,2023,2718414
+upah,Gunungkidul,2023,2104665
+upah,Sleman,2023,2988609
+upah,Kota Yogyakarta,2023,3090387
+upah,DIY,2023,2705601
+upah,Kulon Progo,2024,2377870
+upah,Kulon Progo,2025,2463464
+upah,Bantul,2024,2777727
+upah,Bantul,2025,2902445
+upah,Gunungkidul,2024,2301556
+upah,Gunungkidul,2025,2410812
+upah,Sleman,2024,3099805
+upah,Sleman,2025,3184543
+upah,Kota Yogyakarta,2024,3148081
+upah,Kota Yogyakarta,2025,3283224
+upah,DIY,2024,2829890
+upah,DIY,2025,2924613
+ipm,DIY,2020,79.95
+ipm,Kulon Progo,2020,74.48
+ipm,Bantul,2020,80.36
+ipm,Gunungkidul,2020,70.18
+ipm,Sleman,2020,83.92
+ipm,Kota Yogyakarta,2020,86.93
+ipm,DIY,2021,80.22
+ipm,DIY,2022,80.65
+ipm,DIY,2023,81.09
+ipm,Kulon Progo,2021,74.73
+ipm,Kulon Progo,2022,75.48
+ipm,Kulon Progo,2023,75.82
+ipm,Bantul,2021,80.63
+ipm,Bantul,2022,81.04
+ipm,Bantul,2023,81.74
+ipm,Gunungkidul,2021,70.37
+ipm,Gunungkidul,2022,71.18
+ipm,Gunungkidul,2023,71.46
+ipm,Sleman,2021,84.08
+ipm,Sleman,2022,84.4
+ipm,Sleman,2023,84.86
+ipm,Kota Yogyakarta,2021,87.5
+ipm,Kota Yogyakarta,2022,88
+ipm,Kota Yogyakarta,2023,88.61
+ipm,DIY,2024,81.62
+ipm,DIY,2025,82.48
+ipm,Kulon Progo,2024,76.18
+ipm,Kulon Progo,2025,76.97
+ipm,Bantul,2024,82.05
+ipm,Bantul,2025,83.03
+ipm,Gunungkidul,2024,72.14
+ipm,Gunungkidul,2025,73.13
+ipm,Sleman,2024,85.71
+ipm,Sleman,2025,86.35
+ipm,Kota Yogyakarta,2024,89.1
+ipm,Kota Yogyakarta,2025,89.53
+gini,DIY,2018,0.441
+gini,DIY,2019,0.423
+gini,DIY,2020,0.434
+gini,Kulon Progo,2018,0.365
+gini,Kulon Progo,2019,0.359
+gini,Kulon Progo,2020,0.379
+gini,Bantul,2018,0.448
+gini,Bantul,2019,0.422
+gini,Bantul,2020,0.418
+gini,Gunungkidul,2018,0.337
+gini,Gunungkidul,2019,0.325
+gini,Gunungkidul,2020,0.352
+gini,Sleman,2018,0.425
+gini,Sleman,2019,0.417
+gini,Sleman,2020,0.42
+gini,Kota Yogyakarta,2018,0.42
+gini,Kota Yogyakarta,2019,0.371
+gini,Kota Yogyakarta,2020,0.421
+gini,DIY,2021,0.441
+gini,DIY,2022,0.439
+gini,DIY,2023,0.449
+gini,Kulon Progo,2021,0.367
+gini,Kulon Progo,2022,0.38
+gini,Kulon Progo,2023,0.402
+gini,Bantul,2021,0.441
+gini,Bantul,2022,0.41
+gini,Bantul,2023,0.454
+gini,Gunungkidul,2021,0.323
+gini,Gunungkidul,2022,0.316
+gini,Gunungkidul,2023,0.343
+gini,Sleman,2021,0.425
+gini,Sleman,2022,0.418
+gini,Sleman,2023,0.433
+gini,Kota Yogyakarta,2021,0.464
+gini,Kota Yogyakarta,2022,0.519
+gini,Kota Yogyakarta,2023,0.454
+gini,DIY,2024,0.435
+gini,Kulon Progo,2024,0.373
+gini,Bantul,2024,0.417
+gini,Gunungkidul,2024,0.355
+gini,Sleman,2024,0.431
+gini,Kota Yogyakarta,2024,0.449
+pdrb,DIY,2018,34137
+pdrb,DIY,2019,36460
+pdrb,DIY,2020,37694
+pdrb,Kulon Progo,2018,24220
+pdrb,Kulon Progo,2019,27764
+pdrb,Kulon Progo,2020,26898
+pdrb,Bantul,2018,24228
+pdrb,Bantul,2019,25725
+pdrb,Bantul,2020,26597
+pdrb,Gunungkidul,2018,23810
+pdrb,Gunungkidul,2019,25372
+pdrb,Gunungkidul,2020,25359
+pdrb,Sleman,2018,36280
+pdrb,Sleman,2019,38550
+pdrb,Sleman,2020,40570
+pdrb,Kota Yogyakarta,2018,79040
+pdrb,Kota Yogyakarta,2019,84227
+pdrb,Kota Yogyakarta,2020,95591
+pdrb,DIY,2021,40516
+pdrb,DIY,2022,44637
+pdrb,DIY,2023,48358
+pdrb,Kulon Progo,2021,25851
+pdrb,Kulon Progo,2022,32484
+pdrb,Kulon Progo,2023,35768
+pdrb,Bantul,2021,28356
+pdrb,Bantul,2022,31157
+pdrb,Bantul,2023,33693
+pdrb,Gunungkidul,2021,27304
+pdrb,Gunungkidul,2022,30344
+pdrb,Gunungkidul,2023,33257
+pdrb,Sleman,2021,43560
+pdrb,Sleman,2022,47740
+pdrb,Sleman,2023,51350
+pdrb,Kota Yogyakarta,2021,102702
+pdrb,Kota Yogyakarta,2022,113505
+pdrb,Kota Yogyakarta,2023,122951
+pdrb,DIY,2024,51473
+pdrb,Kulon Progo,2024,37977
+pdrb,Bantul,2024,35843
+pdrb,Gunungkidul,2024,35504
+pdrb,Sleman,2024,54501
+pdrb,Kota Yogyakarta,2024,131433
+umk,DIY,2026,2417495
+umk,Kulon Progo,2026,2504520
+umk,Bantul,2026,2509001
+umk,Gunungkidul,2026,2468378
+umk,Sleman,2026,2624387
+umk,Kota Yogyakarta,2026,2827593
+umk,DIY,2027,2725000
+umk,Kulon Progo,2027,2726300
+umk,Bantul,2027,2727000
+umk,Gunungkidul,2027,2726000
+umk,Sleman,2027,2834658
+umk,Kota Yogyakarta,2027,3015487

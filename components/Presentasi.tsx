@@ -21,6 +21,7 @@ export default function Presentasi({ tutup }: { tutup: () => void }) {
     { hal: "cukup", w: kota, orang: 4, gaji: "umk2", judul: "Kalau dua orang bekerja", teks: "Dengan dua upah minimum, keluarga yang sama naik anak tangga. Coba ganti dengan penghasilan dari penonton." },
     { hal: "waktu", w: kota, orang: 4, judul: "Lihat ke depan", teks: `Sejak ${b.dari}, kebutuhan dasar di kota naik ${persen(b.b)} dan upah naik ${persen(b.a)}. ${kalah.length === 1 ? `Hanya di ${kalah[0]} kebutuhan naik lebih cepat dari upah.` : kalah.length ? `Hal serupa terjadi di ${daftar(kalah)}.` : "Upah masih menang di semua wilayah."}` },
     { hal: "warga", judul: "Bayangkan 100 orang", teks: `Sekarang ${Math.round(akhir(p0.DIY)[1])} dari 100 warga DIY hidup miskin. Tekan Putar untuk melihat perjalanannya, termasuk saat pandemi.` },
+    { hal: "pola", judul: "Pola yang mengejutkan", teks: "Tanya penonton: apakah wilayah miskin lebih banyak penganggurnya? Lihat titik-titiknya, lalu ingatkan bahwa berhubungan belum tentu menjadi sebab." },
     { hal: "tebak", judul: "Giliran penonton menebak", teks: "Minta satu orang maju dan menggambar tebakannya, lalu buka jawabannya." },
     { hal: "gubernur", judul: "Dari angka ke keputusan", teks: "Coba tiga cara membagi bantuan. Kemiskinan DIY turun sama besar, tetapi jurang antarwilayah berbeda jauh." },
     { hal: "jelajah", judul: "Bukan data mati", teks: "Minta penonton menyebut satu topik, lalu cari tabelnya langsung di BPS." },

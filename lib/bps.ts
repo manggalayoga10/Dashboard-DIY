@@ -33,7 +33,7 @@ async function minta<T>(jalur: string, segar: number): Promise<T | null> {
   return js as T;
 }
 
-async function berbatas<A, B>(isi: A[], n: number, kerja: (a: A) => Promise<B>): Promise<B[]> {
+export async function berbatas<A, B>(isi: A[], n: number, kerja: (a: A) => Promise<B>): Promise<B[]> {
   const hasil: B[] = new Array(isi.length);
   let i = 0;
   await Promise.all(Array.from({ length: Math.min(n, isi.length) }, async () => {

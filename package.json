@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "csv": "node --experimental-strip-types --no-warnings scripts/ekspor-csv.ts",
     "uji": "node --experimental-strip-types --no-warnings --test scripts/uji.test.ts",
     "bps-tiruan": "node scripts/bps-tiruan.mjs"
   },

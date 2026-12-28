@@ -64,11 +64,14 @@ export default function HalCukup() {
     const d = p0.DIY!, [t1, n1] = d[d.length - 1], n0 = d[d.length - 2][1];
     return [
       { judul: jatuh.length ? `Satu upah minimum untuk empat orang: di ${daftar(jatuh)} belum cukup` : "Satu upah minimum untuk empat orang sudah di atas garis kemiskinan di semua wilayah",
-        isi: `Upah minimum ${th} dibagi empat orang ${jatuh.length ? `masih di bawah garis kemiskinan di ${daftar(jatuh)}` : "melewati garis kemiskinan"}.${rentan.length ? ` Di ${daftar(rentan)} lolos, tapi masih rentan.` : ""}` },
+        isi: `Upah minimum ${th} dibagi empat orang ${jatuh.length ? `masih di bawah garis kemiskinan di ${daftar(jatuh)}` : "melewati garis kemiskinan"}.${rentan.length ? ` Di ${daftar(rentan)} lolos, tapi masih rentan.` : ""}`,
+        lalu: "Saat menilai tawaran kerja, bagi gajinya dengan jumlah orang di rumah, jangan hanya melihat besarnya." },
       { judul: kalah.length ? `Di ${daftar(kalah.map((k) => k.w))}, kebutuhan dasar naik lebih cepat dari upah` : "Upah minimum naik lebih cepat dari kebutuhan dasar di semua wilayah",
-        isi: (() => { const k = kalah[0] ?? lomba[0]; return `Sejak ${k.dari} sampai ${k.ke}, garis kemiskinan ${k.w} naik ${persen(k.b)}, sedangkan upah minimumnya naik ${persen(k.a)}.`; })() },
+        isi: (() => { const k = kalah[0] ?? lomba[0]; return `Sejak ${k.dari} sampai ${k.ke}, garis kemiskinan ${k.w} naik ${persen(k.b)}, sedangkan upah minimumnya naik ${persen(k.a)}.`; })(),
+        lalu: "Kenaikan upah perlu dibandingkan dengan kenaikan garis kemiskinan setempat, bukan rata-rata provinsi." },
       { judul: `Kemiskinan DIY ${n1 < n0 ? "turun" : n1 > n0 ? "naik" : "tetap"} menjadi ${angka(n1, 2)}% pada ${t1}`,
-        isi: `Setahun sebelumnya ${angka(n0, 2)}%. Terendah di ${[...WILAYAH].sort((a, b) => akhir(p0[a])[1] - akhir(p0[b])[1])[0]}, tertinggi di ${[...WILAYAH].sort((a, b) => akhir(p0[b])[1] - akhir(p0[a])[1])[0]}.` },
+        isi: `Setahun sebelumnya ${angka(n0, 2)}%. Terendah di ${[...WILAYAH].sort((a, b) => akhir(p0[a])[1] - akhir(p0[b])[1])[0]}, tertinggi di ${[...WILAYAH].sort((a, b) => akhir(p0[b])[1] - akhir(p0[a])[1])[0]}.`,
+        lalu: "Angka provinsi menutupi perbedaan antarwilayah, jadi bantuan sebaiknya ditentukan per wilayah." },
     ];
   }, [data]);
 
@@ -127,7 +130,7 @@ export default function HalCukup() {
 
       <section className="blok">
         <h2>Tiga hal yang perlu diketahui</h2>
-        <div className="temuan">{temuan.map((t) => <article key={t.judul}><h3>{t.judul}</h3><p>{t.isi}</p></article>)}</div>
+        <div className="temuan">{temuan.map((t) => <article key={t.judul}><h3>{t.judul}</h3><p>{t.isi}</p><p className="lalu"><b>Lalu apa?</b> {t.lalu}</p></article>)}</div>
         <p className="catatan">Garis kemiskinan adalah biaya kebutuhan paling dasar per orang per bulan menurut BPS, bukan standar hidup nyaman. BPS mengukur pengeluaran, sedangkan di sini dipakai penghasilan, jadi anggap hasilnya sebagai perkiraan.</p>
       </section>
     </>

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { akhir, balapan, cagr, nilaiPada, ramal, ujiRamalan } from "@/lib/hitung";
+import { CARA_RAMAL, ujiCara, type CaraRamal } from "@/lib/statistik";
 import { persen, rp, rpRingkas } from "@/lib/format";
 import { useSitus } from "@/lib/konteks";
 import { WILAYAH, type Titik } from "@/lib/tabel";
@@ -41,6 +42,11 @@ export default function HalWaktu() {
   const px = (n: number) => `${((n - min) / (maks - min)) * 100}%`;
   const uji = WILAYAH.map((w) => ({ w, u: ujiRamalan(data.seri.gk[w]!)! })).filter((x) => x.u);
   const terburuk = Math.max(...uji.map((x) => Math.abs(x.u.meleset)));
+
+  const adu = (Object.keys(CARA_RAMAL) as CaraRamal[]).map((c) => {
+    const g = ujiCara(c, WILAYAH.map((w) => data.seri.gk[w]!)), u = ujiCara(c, WILAYAH.map((w) => data.seri.umk[w]!));
+    return { c, gk: g.rata, umk: u.rata, gabungan: (g.rata + u.rata) / 2 };
+  }).sort((a, b) => a.gabungan - b.gabungan);
 
   return (
     <>
@@ -86,6 +92,15 @@ export default function HalWaktu() {
           </table></div>
         </section>
       </div>
+      <section className="blok">
+        <h2>Tiga cara menebak, mana yang paling tepat?</h2>
+        <p className="redup">Setiap cara disuruh menebak tiga tahun terakhir di lima wilayah tanpa melihat jawabannya. Makin kecil angkanya, makin tepat.</p>
+        <p className="jawaban sedang">{adu[0].c === "laju" ? `Cara yang dipakai grafik di atas paling tepat secara gabungan, rata-rata meleset ${persen(adu[0].gabungan)}.` : `Saat ini “${CARA_RAMAL[adu[0].c].nama}” sedikit lebih tepat daripada cara yang dipakai grafik di atas.`}</p>
+        <div className="tabel-gulir"><table>
+          <thead><tr><th>Cara menebak</th><th className="kanan">Meleset: kebutuhan dasar</th><th className="kanan">Meleset: upah minimum</th><th className="kanan">Gabungan</th></tr></thead>
+          <tbody>{adu.map((a) => <tr key={a.c}><td><b>{CARA_RAMAL[a.c].nama}</b><br /><span className="redup kecil">{CARA_RAMAL[a.c].buku}</span></td><td className="kanan">{persen(a.gk)}</td><td className="kanan">{persen(a.umk)}</td><td className="kanan"><b>{persen(a.gabungan)}</b></td></tr>)}</tbody>
+        </table></div>
+      </section>
       <p className="catatan">Perkiraan meneruskan rata-rata kenaikan lima tahun terakhir. Arsiran menunjukkan rentang yang wajar (kira-kira 8 dari 10 kemungkinan), dihitung dari naik-turunnya kenaikan di masa lalu. Ini bukan ramalan resmi BPS, dan kejadian besar seperti pandemi tidak bisa ditebak dengan cara ini.</p>
     </>
   );

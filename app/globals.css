@@ -126,7 +126,7 @@ select { min-height: 42px; padding: 6px 14px; border-radius: 21px; border: 0; ba
 .rel { position: relative; height: 20px; border-radius: 0 10px 10px 0; background: #a8a1c638; display: block; } .banding .rel { box-shadow: inset 0 1px 3px #2f2a521f; }
 .batang { position: absolute; inset: 0 auto 0 0; border-radius: 0 8px 8px 0; background: var(--merah); box-shadow: inset 0 1.5px 1px #ffffff80, inset 0 -3px 6px #ffffff33; }
 .acuan { position: absolute; top: -6px; bottom: -6px; border-left: 1.75px dashed var(--tinta); z-index: 1; } .hasil { font-size: .93rem; color: var(--redup); white-space: nowrap; } .hasil b { color: var(--tinta); }
-.temuan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 20px; } .temuan article { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 10px; align-content: start; } .temuan p { color: var(--redup); }
+.temuan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 20px; } .temuan article { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 10px; align-content: start; } .temuan p { color: var(--redup); } .temuan .dasar { font-size: .84rem; line-height: 1.5; padding: 0 2px; }
 .temuan .lalu, .kelompok .saran { color: var(--tinta); font-size: .94rem; border-radius: 20px; padding: 13px 17px; background: linear-gradient(165deg, #ffffffb0, #ffffff66); box-shadow: var(--tepi); }
 
 /* ---- mesin waktu ---- */

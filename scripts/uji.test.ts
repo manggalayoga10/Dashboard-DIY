@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { hubungan, klaster, potong, skala, ujiCara, type Simpul } from "../lib/statistik.ts";
 import { bagiKuota, balapan, cagr, kelasDari, keadaan, ramal, ujiRamalan, type Keadaan } from "../lib/hitung.ts";
+import { tahunJatuh, tanggungan, temuan } from "../lib/temuan.ts";
 import { uraikan } from "../lib/uraikan.ts";
 import { WILAYAH, linkTabel, normalWilayah, type Titik, type Wilayah } from "../lib/tabel.ts";
 
@@ -88,4 +89,28 @@ test("klaster sama dengan hclust ward.D2 dan cutree di R", () => {
 test("adu tiga cara menebak sama dengan hasil lm dan arima di R", () => {
   const acuan = { gk: [0.02004443, 0.02768667, 0.01192788], umk: [0.009242871, 0.04780322, 0.03079168] } as const;
   for (const u of ["gk", "umk"] as const) (["laju", "lurus", "selisih"] as const).forEach((c, i) => dekat(ujiCara(c, WILAYAH.map((w) => csv[u][w])).rata, acuan[u][i]));
+});
+
+test("temuan mengikuti wilayah, penghasilan, dan jumlah orang", () => {
+  const garis: Record<Wilayah, number> = { "Kota Yogyakarta": 800_000, Sleman: 570_000, Bantul: 560_000, "Kulon Progo": 480_000, Gunungkidul: 400_000 };
+  const buat = (laju: number, awal: (w: Wilayah) => number) => Object.fromEntries(WILAYAH.map((w) => [w, [0, 1, 2, 3, 4, 5].map((i) => [2021 + i, awal(w) * (1 + laju) ** (i - 5)])]));
+  const seri = { gk: buat(0.08, (w) => garis[w]), umk: buat(0.07, () => 3_000_000) } as unknown as Parameters<typeof temuan>[0];
+  const t = (wilayah: Wilayah, orang: number, n: number) => temuan(seri, { wilayah, orang, sumber: "sendiri", umkNonBps: [], gaji: Object.fromEntries(WILAYAH.map((w) => [w, n])) as Record<Wilayah, number> });
+  const a = t("Kota Yogyakarta", 4, 3_000_000);
+  assert.match(a[0].judul, /Rp3\.000\.000 aman untuk 2 orang, bukan 4/);
+  assert.match(a[0].lalu, /Rp1\.800\.000/); // 1,5 x 800.000 x 4 - 3.000.000
+  assert.match(a[1].judul, /Rp240\sribu/); // 8% dari 3 juta
+  assert.match(a[1].isi, /makin jauh/);
+  assert.match(a[2].judul, /hanya aman di Gunungkidul/);
+  for (const [i, lain] of [t("Gunungkidul", 4, 3_000_000), t("Kota Yogyakarta", 2, 3_000_000), t("Kota Yogyakarta", 4, 9_000_000)].entries())
+    for (const k of [0, 1, 2]) assert.notDeepEqual(lain[k], a[k], `kasus ${i} temuan ${k}`);
+  assert.deepEqual(t("Sleman", 4, 0), []);
+});
+test("tanggungan dan tahun jatuh tepat di batasnya", () => {
+  assert.equal(tanggungan(2_400_000, 800_000, 1.5), 2);
+  assert.equal(tanggungan(2_399_999, 800_000, 1.5), 1);
+  assert.equal(tahunJatuh(1.4, 1.5, 0.08, 2026), 2026);
+  assert.equal(tahunJatuh(1.5, 1.5, 0.08, 2026), 2027);
+  assert.equal(tahunJatuh(1.5 * 1.08 ** 2 + 0.001, 1.5, 0.08, 2026), 2029);
+  assert.equal(tahunJatuh(9, 1.5, 0, 2026), null);
 });

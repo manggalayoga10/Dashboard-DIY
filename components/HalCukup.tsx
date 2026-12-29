@@ -1,11 +1,12 @@
 "use client";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Share2 } from "lucide-react";
-import { akhir, balapan, KELAS } from "@/lib/hitung";
-import { angka, daftar, kali, persen, rp, rpRingkas } from "@/lib/format";
+import { akhir, KELAS } from "@/lib/hitung";
+import { temuan } from "@/lib/temuan";
+import { angka, kali, rp, rpRingkas } from "@/lib/format";
 import { gajiDi, posisi, useSitus, type SumberGaji } from "@/lib/konteks";
-import { WILAYAH } from "@/lib/tabel";
+import { linkTabel, TABEL_INTI, WILAYAH, type Wilayah } from "@/lib/tabel";
 import { Kepala, PetaPilih, PilihOrang, SOSOK } from "./Bagian";
 import Lembaran from "./Lembaran";
 
@@ -41,33 +42,16 @@ const PILIHAN: { s: SumberGaji; label: (t: number) => string }[] = [
 
 export default function HalCukup() {
   const s = useSitus();
-  const { data, wilayah, setWilayah, orang, sumberGaji, setSumberGaji, setGajiSendiri } = s;
+  const { data, wilayah, setWilayah, orang, sumberGaji, setSumberGaji, gajiSendiri, setGajiSendiri } = s;
   const [disalin, setDisalin] = useState(false);
   const p = posisi(s, wilayah);
   const aman = p.gk * 1.5 * orang;
   const kurang = aman - p.gaji;
   const semua = WILAYAH.map((w) => ({ w, ...posisi(s, w) }));
   const maks = Math.max(2, ...semua.map((x) => x.rasio)) * 1.04;
-  const temuan = useMemo(() => {
-    const { gk, umk, p0 } = data.seri;
-    const th = akhir(umk["Kota Yogyakarta"])[0];
-    const jatuh = WILAYAH.filter((w) => akhir(umk[w])[1] / 4 < akhir(gk[w])[1]);
-    const rentan = WILAYAH.filter((w) => { const r = akhir(umk[w])[1] / 4 / akhir(gk[w])[1]; return r >= 1 && r < 1.5; });
-    const lomba = WILAYAH.map((w) => ({ w, ...balapan(umk[w]!, gk[w]!) }));
-    const kalah = lomba.filter((l) => l.b > l.a);
-    const d = p0.DIY!, [t1, n1] = d[d.length - 1], n0 = d[d.length - 2][1];
-    return [
-      { judul: jatuh.length ? `Satu upah minimum untuk empat orang: di ${daftar(jatuh)} belum cukup` : "Satu upah minimum untuk empat orang sudah di atas garis kemiskinan di semua wilayah",
-        isi: `Upah minimum ${th} dibagi empat orang ${jatuh.length ? `masih di bawah garis kemiskinan di ${daftar(jatuh)}` : "melewati garis kemiskinan"}.${rentan.length ? ` Di ${daftar(rentan)} lolos, tapi masih rentan.` : ""}`,
-        lalu: "Saat menilai tawaran kerja, bagi gajinya dengan jumlah orang di rumah, jangan hanya melihat besarnya." },
-      { judul: kalah.length ? `Di ${daftar(kalah.map((k) => k.w))}, kebutuhan dasar naik lebih cepat dari upah` : "Upah minimum naik lebih cepat dari kebutuhan dasar di semua wilayah",
-        isi: (() => { const k = kalah[0] ?? lomba[0]; return `Sejak ${k.dari} sampai ${k.ke}, garis kemiskinan ${k.w} naik ${persen(k.b)}, sedangkan upah minimumnya naik ${persen(k.a)}.`; })(),
-        lalu: "Kenaikan upah perlu dibandingkan dengan kenaikan garis kemiskinan setempat, bukan rata-rata provinsi." },
-      { judul: `Kemiskinan DIY ${n1 < n0 ? "turun" : n1 > n0 ? "naik" : "tetap"} menjadi ${angka(n1, 2)}% pada ${t1}`,
-        isi: `Setahun sebelumnya ${angka(n0, 2)}%. Terendah di ${[...WILAYAH].sort((a, b) => akhir(p0[a])[1] - akhir(p0[b])[1])[0]}, tertinggi di ${[...WILAYAH].sort((a, b) => akhir(p0[b])[1] - akhir(p0[a])[1])[0]}.`,
-        lalu: "Angka provinsi menutupi perbedaan antarwilayah, jadi bantuan sebaiknya ditentukan per wilayah." },
-    ];
-  }, [data]);
+  const tiga = useMemo(
+    () => temuan(data.seri, { wilayah, orang, sumber: sumberGaji, umkNonBps: data.umkNonBps, gaji: Object.fromEntries(WILAYAH.map((w) => [w, gajiDi({ data, sumberGaji, gajiSendiri }, w)])) as Record<Wilayah, number> }),
+    [data, wilayah, orang, sumberGaji, gajiSendiri]);
 
   const bagikan = async () => { try { await navigator.clipboard.writeText(location.href); setDisalin(true); setTimeout(() => setDisalin(false), 1800); } catch { /* papan klip ditolak browser */ } };
 
@@ -130,8 +114,11 @@ export default function HalCukup() {
       </section>
 
       <section className="blok">
-        <h2>Tiga hal yang perlu diketahui</h2>
-        <div className="temuan">{temuan.map((t) => <article key={t.judul}><h3>{t.judul}</h3><p>{t.isi}</p><p className="lalu"><b>Lalu apa?</b> {t.lalu}</p></article>)}</div>
+        <h2>Tiga hal tentang keadaanmu</h2>
+        <p className="redup">{tiga.length ? `Untuk ${rp(p.gaji)} sebulan, ${orang} orang, di ${wilayah}. Ikut berubah saat isiannya kamu ganti.` : "Isi penghasilan di atas untuk melihatnya."}</p>
+        <div className="temuan">{tiga.map((t, i) => (
+          <article key={i}><h3>{t.judul}</h3><p>{t.isi}</p><p className="lalu"><b>Lalu apa?</b> {t.lalu}</p>
+            <p className="dasar">Dasarnya: {t.dasar} Data BPS: {t.tabel.map((k, n) => <Fragment key={k}>{n > 0 && ", "}<a href={linkTabel(TABEL_INTI[k].id)} target="_blank" rel="noreferrer">{TABEL_INTI[k].nama.toLowerCase()}</a></Fragment>)}.</p></article>))}</div>
         <p className="catatan">Garis kemiskinan adalah biaya kebutuhan paling dasar per orang per bulan menurut BPS, bukan standar hidup nyaman. BPS mengukur pengeluaran, sedangkan di sini dipakai penghasilan, jadi anggap hasilnya sebagai perkiraan.</p>
       </section>
     </>

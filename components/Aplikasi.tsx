@@ -13,6 +13,7 @@ import HalGubernur from "./HalGubernur";
 import HalJelajah from "./HalJelajah";
 import HalSumber from "./HalSumber";
 import Presentasi from "./Presentasi";
+import { putarPembuka } from "./Pembuka";
 
 const MENU: { h: Halaman; nama: string; ikon: LucideIcon; isi: () => React.ReactNode }[] = [
   { h: "cukup", nama: "Cukupkah?", ikon: Wallet, isi: HalCukup },
@@ -31,7 +32,8 @@ function StatusData() {
   const n = data.status.filter((s) => s.asal === "langsung").length, total = data.status.length;
   return (
     <p className="status"><span className={`asal ${n ? "langsung" : ""}`}>{memuat ? "Menghubungi BPS…" : n ? `${n} dari ${total} tabel sedang diambil langsung dari BPS.` : "Angka memakai salinan data BPS Desember 2026."}</span>{" "}
-      <button className="tautan" onClick={() => keHal("sumber")}>Lihat sumber data</button></p>
+      <button className="tautan" onClick={() => keHal("sumber")}>Lihat sumber data</button>
+      <button className="tautan ulang-pembuka" onClick={putarPembuka}>Putar pembukaan lagi</button></p>
   );
 }
 

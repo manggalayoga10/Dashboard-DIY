@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/onest";
+import "@fontsource-variable/fraunces/full.css";
+import Latar from "@/components/Latar";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Jogja Cukup? Dashboard hidup layak D.I. Yogyakarta",
   description: "Cukupkah penghasilanmu untuk hidup di Jogja, sekarang dan nanti? Dihitung dari data resmi BPS DIY.",
 };
-export const viewport: Viewport = { themeColor: "#e3dcda" };
+export const viewport: Viewport = { themeColor: "#f6e9da" };
 
 export default function Tata({ children }: { children: React.ReactNode }) {
-  return <html lang="id"><body><div className="dinding" aria-hidden />{children}</body></html>;
+  return <html lang="id"><body><Latar />{children}</body></html>;
 }

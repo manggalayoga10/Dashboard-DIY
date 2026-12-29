@@ -1,21 +1,17 @@
-/* Jogja Cukup? tokens. Same names and values as app/globals.css and lib/warna.ts. */
+/* Jogja Cukup? design tokens, copied from app/globals.css */
 :root {
-  --tinta: #1f1b3a; --redup: #4b4766; --ungu: #5a49dd; --ungu-tua: #4636c4; --merah: #d9456b;
-  --garis: #4a43741f; --bingkai: #6a639066; --latar-orang: #b9b3d199;
-  --huruf: "Onest Variable", system-ui, sans-serif;
+  --tinta: #1b2040; --redup: #45465f; --nila: #474a9c; --nila-tua: #383b85; --bata: #d05f3a; --emas: #b98f48;
+  --garis: #6b512933; --latar-orang: #b5a9b499;
+  --huruf: "Onest Variable", system-ui, sans-serif; --judul: "Fraunces Variable", Georgia, serif;
 
-  --kaca: linear-gradient(145deg, #ffffffa6, #ffffff66);
-  --kaca-terang: linear-gradient(170deg, #fffffff2, #ffffffc4);
-  --kaca-ungu: linear-gradient(178deg, #6f5fe6, #5140d2);
-  --pelangi: linear-gradient(118deg, #ffe0d5 0%, #eedcf9 34%, #d0d7ff 64%, #bdf0ee 100%);
-  /* tepi yang menangkap cahaya dari kiri atas */
-  --tepi: inset 0 0 0 1px #ffffff80, inset 1.5px 1.5px 1px #fffffff2, inset -1px -1.5px 1.5px #ffffffb3;
-  --bayang: 0 1px 2px #2f2a5214, 8px 14px 30px #2f2a5221;
-  --bayang-ungu: inset 0 1.5px 1px #ffffff8c, inset 0 -5px 9px #a99fff73, inset 0 0 0 1px #ffffff38, 4px 9px 20px #5a49dd57;
-
-  /* chart series, in this order (checked for color blindness between neighbors) */
-  --seri-1: #5a49dd; --seri-2: #d9456b; --seri-3: #c27c06; --seri-4: #0e9488; --seri-5: #b14fc4;
-
-  /* welfare classes, light to dark: poorer to richer */
-  --kelas-miskin: #a398ef; --kelas-rentan: #8577e8; --kelas-menuju: #6a59e0; --kelas-menengah: #4f3dcb; --kelas-atas: #372a96;
+  --kaca: linear-gradient(160deg, #fffaf3d9, #ffffff8c);
+  --kaca-terang: linear-gradient(170deg, #fffdf9, #fbf4ebe0);
+  --kaca-nila: linear-gradient(178deg, #565aa6, #30336d);
+  --senja: linear-gradient(118deg, #f6cbb0 0%, #f0d6cd 32%, #dad7ec 64%, #d6e4f5 100%);
+  --tepi: inset 0 0 0 1px #ffffff8c, inset 1.5px 1.5px 1px #fffffff2;
+  --tepi-emas: inset 0 0 0 1.25px #c49b57a6, inset 0 2px 1px #fffffff2;
+  --bayang: 0 1px 2px #2b274714, 6px 14px 30px #2b27471f;
+  --bayang-nila: inset 0 0 0 1.25px #c9a562cc, inset 0 2px 1px #ffffff52, 3px 8px 18px #2b2f6b4d;
+  --kawung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b98f48' stroke-width='1.5'%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3Ccircle r='28'/%3E%3Ccircle cx='56' r='28'/%3E%3Ccircle cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3C/g%3E%3C/svg%3E");
+  --bingkai: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:x='http://www.w3.org/1999/xlink' viewBox='0 0 240 240' width='240' height='240'%3E%3Cg fill='none' stroke='%23b98f48' stroke-width='2'%3E%3Cg id='a'%3E%3Cpath d='M120 2H38V12Q38 38 12 38H2V120M18 13H88M13 18V88'/%3E%3Cpath d='M3 3H18V18H3Z'/%3E%3C/g%3E%3Cuse x:href='%23a' transform='matrix(-1 0 0 1 240 0)'/%3E%3Cuse x:href='%23a' transform='matrix(1 0 0 -1 0 240)'/%3E%3Cuse x:href='%23a' transform='matrix(-1 0 0 -1 240 240)'/%3E%3C/g%3E%3C/svg%3E");
 }

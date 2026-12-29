@@ -9,10 +9,10 @@ Order: question, controls, answer in words, evidence, what it means, note on lim
 ```
 desktop                                  phone
 +--------------------------------------+ +----------------+
-| logo  menu, 8 pages      presentasi  | | logo      Menu |
+| logo  menu, 9 pages      presentasi  | | logo      Menu |
 | Question as heading    short intro   | | Question       |
 | +----------+-----------------------+ | | ANSWER, card   |
-| | inputs   | ANSWER, iridescent    | | | drawn object   |
+| | inputs   | ANSWER, dusk card     | | | drawn object   |
 | | on glass | drawn object          | | | inputs         |
 | +----------+-----------------------+ | | comparison     |
 | Comparison, findings, note           | | findings       |
@@ -32,20 +32,20 @@ desktop                                  phone
 Job: get a resident to check their own situation. The primary action is "Cek penghasilanmu".
 
 - **Open with the product.** Put a small working calculator with the slab stacks in the first screen, with one income already filled in and its verdict showing. Not a slogan over a gradient, and not a screenshot in a laptop frame.
-- **Let the iridescent card open the page.** It can fill the full width of the first screen, holding the verdict and the slab stacks. Use it once; the rest is clear glass.
+- **Let the dusk card open the page.** It can fill the full width of the first screen, holding the verdict and the slab stacks. Use it once; the rest is clear glass.
 - **Follow with two or three real findings,** each a sentence with its figure, year and source, next to the drawing that shows it. Vary the layout to suit each drawing rather than repeating a card.
 - **Earn trust with method.** Say where the figures come from, how forecasts were tested on past years, and what the tool cannot tell. This replaces testimonials and logo rows; never invent either.
 - **One primary action,** worded the same each time. Secondary actions are text links.
 - One motion moment at most: the slabs stacking up to the line on load.
 - Type can go larger than in the app, using the verdict style for the opening line only.
-- Link previews show the verdict or the question in Onest on the iridescent card, with the logo, readable at thumbnail size.
+- Link previews show the verdict or the question in Fraunces on the dusk card, with the logo, readable at thumbnail size.
 
 ## Product and app screens
 
 - **Forms:** a visible label above each field, never only a placeholder. Group the inputs on one panel, one column. Show "Rp" as a fixed prefix, format thousands while typing, and use a numeric keyboard.
 - **Money** gets a text field plus a slider and a few real presets, such as "Satu upah minimum 2027". Use a logarithmic slider when the range is wide.
-- **Choices:** buttons for up to about six options, a select beyond that. Selected is violet glass with white text, and also `aria-pressed` or the matching role.
-- **Buttons:** one violet button per area, clear glass buttons for the rest. When a disabled button's reason is not obvious, say what is missing beside it.
+- **Choices:** buttons for up to about six options, a select beyond that. Selected is indigo glass with white text, and also `aria-pressed` or the matching role.
+- **Buttons:** one indigo button per area, clear glass buttons for the rest. When a disabled button's reason is not obvious, say what is missing beside it.
 - **Settings:** plain rows with a label, a short explanation and the control, split by thin rules. Not a grid of cards.
 - **Errors** sit next to the field or area they concern and keep what the person entered.
 - **Loading:** name what is being fetched ("Menghubungi BPS…") and keep showing stored data when there is some.

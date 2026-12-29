@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { hubungan, klaster, potong, skala, ujiCara, type Simpul } from "../lib/statistik.ts";
-import { bagiKuota, balapan, cagr, kelasDari, keadaan, ramal, ujiRamalan, type Keadaan } from "../lib/hitung.ts";
+import { bagiKuota, balapan, cagr, KELAS, kelasDari, keadaan, ramal, ujiRamalan, type Keadaan } from "../lib/hitung.ts";
 import { tahunJatuh, tanggungan, temuan } from "../lib/temuan.ts";
+import { jamKerja, keKelasBerikut, kurangRata, rencana } from "../lib/langkah.ts";
+import { geserLog } from "../lib/format.ts";
 import { uraikan } from "../lib/uraikan.ts";
 import { WILAYAH, linkTabel, normalWilayah, type Titik, type Wilayah } from "../lib/tabel.ts";
 
@@ -113,4 +115,34 @@ test("tanggungan dan tahun jatuh tepat di batasnya", () => {
   assert.equal(tahunJatuh(1.5, 1.5, 0.08, 2026), 2027);
   assert.equal(tahunJatuh(1.5 * 1.08 ** 2 + 0.001, 1.5, 0.08, 2026), 2029);
   assert.equal(tahunJatuh(9, 1.5, 0, 2026), null);
+});
+test("setiap kelas punya langkah lanjutan di semua wilayah, dengan tautan resmi", () => {
+  const RESMI = /^https:\/\/([\w-]+\.)*(go\.id|indorelawan\.org|dompetdhuafa\.org)\//;
+  for (const k of KELAS) for (const w of WILAYAH) {
+    const r = rencana(k.nama, w, 4_000_000);
+    assert.ok(r.langkah.length >= 5, k.nama);
+    assert.equal(new Set(r.langkah.map((l) => l.id)).size, r.langkah.length);
+    for (const l of r.langkah) { assert.equal(!!l.url, !!l.layanan); for (const u of [l.url, l.juga?.url]) if (u) assert.match(u, RESMI); }
+  }
+  assert.notEqual(rencana("Miskin", "Bantul", 1).langkah[0].id, rencana("Atas", "Bantul", 1).langkah[0].id);
+});
+test("jarak ke kelas berikutnya tepat sampai batasnya", () => {
+  const a = keKelasBerikut(3_000_000, 1_000_000, 4)!;
+  assert.deepEqual(a, { kelas: "Rentan", kurang: 1_000_000 });
+  assert.deepEqual(keKelasBerikut(4_000_000, 1_000_000, 4), { kelas: "Menuju menengah", kurang: 2_000_000 });
+  assert.equal(keKelasBerikut(16_000_000, 1_000_000, 4), null);
+  assert.equal(jamKerja(1_730_000, 1_730_000), 173);
+});
+test("kekurangan rata-rata warga miskin masuk akal di setiap wilayah", () => {
+  const t = JSON.parse(readFileSync(new URL("../data/cadangan.json", import.meta.url), "utf8")).tabel;
+  const ambil = (id: string) => { const h: Partial<Record<Wilayah, Titik[]>> = {}; for (const [b, , th, , n] of t[id].baris) { const w = normalWilayah(b); if (w && w !== "DIY") (h[w] ??= []).push([th, n]); } return h; };
+  const s = { p0: ambil("142"), gk: ambil("168") } as Parameters<typeof kurangRata>[0];
+  for (const w of WILAYAH) { const n = kurangRata(s, w), gk = s.gk[w]!.find((p) => p[0] === 2025)![1]; assert.ok(n > 20_000 && n < gk * 0.3, `${w} ${n}`); }
+});
+test("tombol panah pada geser logaritmik tidak pernah macet", () => {
+  const g = geserLog(500_000, 50_000_000, (n) => (n < 5e6 ? 50_000 : 250_000));
+  let n = 50_000_000, langkah = 0;
+  while (n > 500_000 && langkah < 2000) { const b = g.dari(Math.max(0, g.ke(n) - 1), n); assert.ok(b < n, String(n)); n = b; langkah++; }
+  assert.equal(n, 500_000);
+  while (n < 50_000_000) { const b = g.dari(Math.min(1000, g.ke(n) + 1), n); assert.ok(b > n, String(n)); n = b; }
 });

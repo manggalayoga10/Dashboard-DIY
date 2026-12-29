@@ -1,4 +1,4 @@
-# Naskah presentasi (sekitar 8 menit)
+# Naskah presentasi (sekitar 9 menit)
 
 Angka di bawah memakai data per Desember 2026. Teks di mode presentasi menghitung ulang sendiri kalau data BPS berubah.
 
@@ -6,12 +6,13 @@ Angka di bawah memakai data per Desember 2026. Teks di mode presentasi menghitun
 |---|---|---|
 | 1. Satu keluarga | Cukupkah?, 4 orang, satu UMK Kota Yogyakarta | "Upah minimum 2027 di kota Rp3.015.487. Dibagi empat orang, Rp753.872. Garis kemiskinannya Rp818.090. Belum cukup." |
 | 2. Dua orang bekerja | Ganti ke dua upah minimum, lalu minta angka dari penonton | "Dua orang bekerja membuat tumpukan uangnya melewati batas aman." |
-| 3. Ke depan | Mesin Waktu | "Sejak 2018 kebutuhan dasar di kota naik 75%, upah hanya 65%. Itu satu-satunya wilayah yang upahnya kalah." |
-| 4. 100 orang | 100 Warga, tekan Putar | "10 dari 100 warga DIY masih miskin. Puncaknya 2021, saat pandemi." |
-| 5. Pola tersembunyi | Pola Tersembunyi, tanya dulu sebelum grafiknya dibahas | "Wilayah miskin justru paling sedikit penganggurnya. Orang yang sangat butuh uang tidak bisa menunggu pekerjaan bagus." |
-| 6. Penonton menebak | Tebak Data, satu orang maju | "Coba gambar menurut perasaanmu." |
-| 7. Memutuskan | Kursi Gubernur, tekan tiga cara bergantian | "Angka DIY-nya sama, 8,75%. Tapi bagi rata justru memperlebar jurang, dari 7,6 menjadi 8,1 poin." |
-| 8. Data hidup | Jelajah BPS, topik dari penonton | "Ini bukan data yang saya ketik. Ini diambil dari BPS sekarang." |
+| 3. Lalu harus bagaimana | Langkahmu, klik Miskin lalu Atas | "Dashboard ini tidak berhenti di angka. Yang kurang diarahkan ke bantuan, lowongan, dan pelatihan resmi. Yang lebih diajak membuka jalan untuk mereka." |
+| 4. Ke depan | Mesin Waktu | "Sejak 2018 kebutuhan dasar di kota naik 75%, upah hanya 65%. Itu satu-satunya wilayah yang upahnya kalah." |
+| 5. 100 orang | 100 Warga, tekan Putar | "10 dari 100 warga DIY masih miskin. Puncaknya 2021, saat pandemi." |
+| 6. Pola tersembunyi | Pola Tersembunyi, tanya dulu sebelum grafiknya dibahas | "Wilayah miskin justru paling sedikit penganggurnya. Orang yang sangat butuh uang tidak bisa menunggu pekerjaan bagus." |
+| 7. Penonton menebak | Tebak Data, satu orang maju | "Coba gambar menurut perasaanmu." |
+| 8. Memutuskan | Kursi Gubernur, tekan tiga cara bergantian | "Angka DIY-nya sama, 8,75%. Tapi bagi rata justru memperlebar jurang, dari 7,6 menjadi 8,1 poin." |
+| 9. Data hidup | Jelajah BPS, topik dari penonton | "Ini bukan data yang saya ketik. Ini diambil dari BPS sekarang." |
 
 Sebelum mulai, buka *Sumber Data* dan pastikan tertulis "9 dari 9 tabel diambil langsung dari BPS".
 
@@ -34,6 +35,10 @@ Sebelum mulai, buka *Sumber Data* dan pastikan tertulis "9 dari 9 tabel diambil 
 **Kenapa tidak ARIMA penuh?** Datanya tahunan dan hanya 9 sampai 10 titik per wilayah, sedangkan buku Bab 6 mengingatkan data pendek membuat ramalan buruk. Yang diuji adalah bentuk paling sederhana, ARIMA(0,1,0). Untuk garis kemiskinan cara itu sedikit lebih tepat (meleset 1,2% lawan 2,0%), tetapi untuk upah kalah jauh (3,1% lawan 0,9%). Gabungannya, cara yang dipakai grafik paling tepat.
 
 **Garis kemiskinan itu biaya hidup layak?** Bukan. Itu kebutuhan paling dasar. Karena itu dipakai batas aman 1,5 kali garis kemiskinan.
+
+**Apakah tautan bantuannya resmi?** Ya, dari Kemensos, Kemnaker, BPJS, Pemda DIY dan kabupaten/kota, OJK, serta lembaga sosial terdaftar. Alamatnya dicocokkan Desember 2026. Kelas di dashboard hanya perkiraan. Penerima bantuan tetap ditentukan instansinya lewat data DTSEN.
+
+**Dari mana angka "setara sekian warga miskin"?** Indeks kedalaman kemiskinan dibagi persentase penduduk miskin, lalu dikali garis kemiskinan, semuanya tahun 2025. Di Gunungkidul hasilnya sekitar Rp58 ribu per orang sebulan.
 
 **Siapa yang terbantu?** Warga dan pencari kerja (menilai tawaran gaji), pemerintah (melihat akibat cara membagi bantuan), serta pelajar dan media (memahami angka BPS tanpa istilah teknis).
 

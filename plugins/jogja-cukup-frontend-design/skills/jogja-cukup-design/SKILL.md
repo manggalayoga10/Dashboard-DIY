@@ -14,7 +14,7 @@ If the brief is clearly for a different brand, follow that brand's identity and 
 
 ## The product
 
-Jogja Cukup? answers one question from official BPS statistics: is a household's income enough to live on in D.I. Yogyakarta, now and later?
+Jogja Cukup? answers one question from official BPS statistics: is a household's income enough to live on in D.I. Yogyakarta, now and later? It then tells them what to do next, whatever their position.
 
 - **Audience:** residents and job seekers first, then government, students and media. Assume no statistics background, and that many will be on a phone.
 - **Point of view:** the family, not the region or the agency. Other dashboards ask which district is poor; this one asks whether *you* have enough.
@@ -23,10 +23,11 @@ Jogja Cukup? answers one question from official BPS statistics: is a household's
 ## What makes it recognizable
 
 1. **The answer comes first, in words.** "Belum cukup." is the largest thing on the main screen, not a number. The figures that explain it follow in a sentence.
-2. **Clear glass on a sunlit wall.** A fixed, blurred wall with diagonal window light sits behind everything. Each page is one large glass pane with a bright edge and a soft, deep shadow. Controls are smaller pieces of glass.
-3. **The iridescent card is the answer.** One card per screen runs from peach through lilac and blue to aqua and carries the conclusion. Nothing else is iridescent except the logo.
+2. **Clear glass in front of a Jogja dusk.** A fixed sky runs from cream through terracotta to indigo, with faint silhouettes of Merapi, a pendopo and the Tugu at the top right. Each page is one large glass pane inside a thin gold frame with Javanese corner ornaments. Controls are smaller pieces of glass with a gold edge.
+3. **The dusk card is the answer.** One card per screen runs from peach through lilac to pale blue, with a faint kawung pattern in its lower right corner, and carries the conclusion.
 4. **Statistics drawn as things.** Income is a stack of colored glass slabs per person, one color per rupiah denomination; welfare classes are a glass staircase; a percentage is 100 people; a quota is 40 figures.
-5. **Color that means something.** Violet is wages and whatever the visitor controls. Rose is needs and poverty. Never use red and green for bad and good.
+5. **An answer leads to a step.** After the verdict, `Langkahmu` gives each of the five classes its own list of official services, so nobody is left with only a number.
+6. **Color that means something.** Indigo (nila) is wages and whatever the visitor controls. Terracotta (bata) is needs and poverty. Gold is frame and edge only, never data. Never use red and green for bad and good.
 
 Spend boldness on the answer or on the drawn object, one per screen. Keep the rest quiet.
 
@@ -35,7 +36,7 @@ Spend boldness on the answer or on the drawn object, one per screen. Keep the re
 - Read `references/brand.md` for exact values, components, chart rules and copy.
 - Read the matching part of `references/surfaces.md`: dashboards, marketing pages, or app screens.
 - In this repository, reuse the classes in `app/globals.css` and the components in `components/Bagian.tsx` and `components/Garis.tsx`. If the live code and this skill disagree, the code wins; mention the difference.
-- Outside this repository, start from `assets/tokens.css` and `assets/logo.svg`.
+- Outside this repository, start from `assets/tokens.css` and `assets/logo.webp`.
 
 ## Process
 
@@ -56,14 +57,13 @@ These are signs of a generic page, and none belong to this brand:
 - Metadata joined with middle dots, arrows added to link text, and monospace for small labels.
 - Glass for its own sake: every pane must hold an input, a chart, the answer or an action. Never stack more than three layers.
 - Text on glass that lets other text show through. Menus and overlays that cover text are close to opaque.
-- Cream backgrounds with serif headings, or near-black with one neon accent.
-- Batik, wayang, Tugu or temple motifs as decoration. Use a local reference only when it carries information, as the district map does.
+- More Javanese ornament than the four fixed places: kawung in the top left of the sky and in the answer card, the silhouettes, the gold frame, and the logo. Do not add batik borders, wayang figures or extra patterns to sections or charts.
 - Fade-and-rise entrances on every section.
 
 ## Quality floor
 
 - Works from 360px wide with no sideways page scroll.
-- Everything works by keyboard, with the violet focus ring visible.
+- Everything works by keyboard, with the indigo focus ring visible.
 - Text contrast is at least 4.5:1. Color is never the only signal.
 - Reduced motion is respected.
 - Keep CSS specificity flat, so section and element rules do not cancel each other's spacing.

@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Hourglass, Waypoints, Landmark, Menu, Pencil, Presentation, Search, FileCheck2, Users, Wallet, X, type LucideIcon } from "lucide-react";
+import { Hourglass, Waypoints, Footprints, Landmark, Menu, Pencil, Presentation, Search, FileCheck2, Users, Wallet, X, type LucideIcon } from "lucide-react";
 import { Penyedia, useSitus, type DataSitus, type Halaman } from "@/lib/konteks";
 import HalCukup from "./HalCukup";
+import HalLangkah from "./HalLangkah";
 import HalWaktu from "./HalWaktu";
 import HalWarga from "./HalWarga";
 import HalPola from "./HalPola";
@@ -15,6 +16,7 @@ import Presentasi from "./Presentasi";
 
 const MENU: { h: Halaman; nama: string; ikon: LucideIcon; isi: () => React.ReactNode }[] = [
   { h: "cukup", nama: "Cukupkah?", ikon: Wallet, isi: HalCukup },
+  { h: "langkah", nama: "Langkahmu", ikon: Footprints, isi: HalLangkah },
   { h: "waktu", nama: "Mesin Waktu", ikon: Hourglass, isi: HalWaktu },
   { h: "warga", nama: "100 Warga", ikon: Users, isi: HalWarga },
   { h: "pola", nama: "Pola Tersembunyi", ikon: Waypoints, isi: HalPola },
@@ -50,7 +52,7 @@ function Rangka() {
     <div className="rangka">
       <header className="atas">
         <button className="merek" onClick={() => keHal("cukup")} aria-label="Jogja Cukup?, ke halaman pertama">
-          <svg width="36" height="36" viewBox="0 0 38 38" aria-hidden><defs><linearGradient id="kaca-logo" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffb9a3"/><stop offset=".45" stopColor="#a997ff"/><stop offset="1" stopColor="#5fe0d8"/></linearGradient></defs><rect width="38" height="38" rx="11" fill="url(#kaca-logo)"/><path d="M7 11.5h24" stroke="#1f1b3a" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="4.4 4"/><g fill="#fff"><rect x="10" y="16.5" width="18" height="4.2" rx="2.1"/><rect x="10" y="22" width="18" height="4.2" rx="2.1"/><rect x="10" y="27.5" width="18" height="4.2" rx="2.1"/></g></svg>
+          <img src="/logo.webp" width={36} height={49} alt="" />
           <b>Jogja Cukup?</b>
         </button>
         <button id="tombol-menu" className="buka-menu" aria-expanded={menu} aria-controls="menu-utama" onClick={() => setMenu(!menu)}>{menu ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}Menu</button>

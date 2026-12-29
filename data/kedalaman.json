@@ -1,0 +1,6 @@
+{
+  "catatan": "Indeks Kedalaman Kemiskinan (P1), persen. Rata-rata jarak pengeluaran warga miskin ke garis kemiskinan, dihitung atas seluruh penduduk.",
+  "tahun": 2025,
+  "sumber": { "nama": "Indeks Kedalaman Kemiskinan (P1) menurut kabupaten/kota, BPS", "url": "https://www.bps.go.id/id/statistics-table/2/NjIyIzI=/indeks-kedalaman-kemiskinan--p1--menurut-kabupaten-kota.html" },
+  "nilai": { "Kota Yogyakarta": 0.61, "Sleman": 0.76, "Bantul": 1.28, "Kulon Progo": 1.81, "Gunungkidul": 1.99 }
+}

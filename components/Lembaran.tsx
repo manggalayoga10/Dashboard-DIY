@@ -55,7 +55,7 @@ export default function Lembaran({ per, gk, orang }: { per: number; gk: number; 
           <Batas n={aman} nama="Batas aman" /><Batas n={gk} nama="Garis kemiskinan" bawah />
         </svg>
       </div>
-      <figcaption>Tiap tumpukan adalah jatah satu orang. Satu keping merah muda {rpRingkas(lembar)}.{kosong.length > 0 && " Kotak kosong adalah uang yang masih kurang."}</figcaption>
+      <figcaption>Tiap tumpukan adalah jatah satu orang. Satu keping warna bata {rpRingkas(lembar)}.{kosong.length > 0 && " Kotak kosong adalah uang yang masih kurang."}</figcaption>
     </figure>
   );
 }

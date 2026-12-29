@@ -4,31 +4,32 @@
 
 | Token | Hex | Use |
 |---|---|---|
-| `--tinta` | `#1f1b3a` | Text |
-| `--redup` | `#4b4766` | Secondary text; stays readable on the darkest part of the wall |
-| `--ungu` | `#5a49dd` | Wages, sliders, focus ring; as `--kaca-ungu` on buttons and selected choices |
-| `--ungu-tua` | `#4636c4` | Links |
-| `--merah` | `#d9456b` | Needs, poverty |
-| `--pelangi` | gradient | The answer card only |
+| `--tinta` | `#1b2040` | Text |
+| `--redup` | `#45465f` | Secondary text; stays readable on the darkest part of the sky |
+| `--nila` | `#474a9c` | Wages, sliders, focus ring; as `--kaca-nila` on buttons and selected choices |
+| `--nila-tua` | `#383b85` | Links |
+| `--bata` | `#d05f3a` | Needs, poverty |
+| `--emas` | `#b98f48` | Frame lines and control edges; never text or data |
+| `--senja` | gradient | The answer card only |
 
-- Text on the answer card is always ink. White text goes only on violet glass.
+- Text on the answer card is always ink. White text goes only on indigo glass.
 - The identity is light only. Do not add a dark mode unless asked.
 
 ### Money
 
-100 ribu rose `#d9456b`, 50 ribu blue `#3f7be0`, 20 ribu green `#1a9e86`, 10 ribu purple `#8b5bd6`, 5 ribu amber `#b9770a`, 2 ribu grey `#737a92`. Draw plain glass slabs, never an imitation of a banknote. Height is always proportional to value. Missing money is an empty clear slab.
+100 ribu terracotta `#d9714f`, 50 ribu blue `#4a6fc0`, 20 ribu green `#2a9480`, 10 ribu purple `#8a63b5`, 5 ribu ochre `#b08032`, 2 ribu grey `#767b90`. Draw plain glass slabs, never an imitation of a banknote. Height is always proportional to value. Missing money is an empty clear slab.
 
 ### Welfare classes
 
 | Class | Times the poverty line | Verdict | Hex |
 |---|---|---|---|
-| Miskin | below 1 | Belum cukup | `#a398ef` |
-| Rentan | 1 to 1.5 | Pas-pasan | `#8577e8` |
-| Menuju menengah | 1.5 to 3.5 | Cukup | `#6a59e0` |
-| Menengah | 3.5 to 17 | Lega | `#4f3dcb` |
-| Atas | above 17 | Sangat lega | `#372a96` |
+| Miskin | below 1 | Belum cukup | `#9a9bd4` |
+| Rentan | 1 to 1.5 | Pas-pasan | `#7d7fc6` |
+| Menuju menengah | 1.5 to 3.5 | Cukup | `#5f61b0` |
+| Menengah | 3.5 to 17 | Lega | `#454890` |
+| Atas | above 17 | Sangat lega | `#2a2d63` |
 
-One violet ramp, light to dark. Always write the class or verdict beside it.
+One indigo ramp, light to dark. Always write the class or verdict beside it.
 
 ## Glass
 
@@ -36,25 +37,27 @@ Build every piece from the same four parts, all in `assets/tokens.css`:
 
 | Part | Token | Note |
 |---|---|---|
-| Body | `--kaca`, `--kaca-terang`, `--kaca-ungu` | Clear, bright, violet |
-| Edge | `--tepi` | Light catches the top left |
-| Shadow | `--bayang`, `--bayang-ungu` | Falls to the lower right; violet glass casts violet light |
-| Wall | `.dinding` | One fixed layer, never repeated |
+| Body | `--kaca`, `--kaca-terang`, `--kaca-nila` | Clear, bright, indigo |
+| Edge | `--tepi`, `--tepi-emas` | White light on panes, thin gold on anything that can be pressed or filled in |
+| Shadow | `--bayang`, `--bayang-nila` | Falls to the lower right |
+| Sky | `Latar` (`.dinding`) | One fixed layer with the silhouettes, never repeated |
+| Frame | `--bingkai` on `main::before` | One per page, on the page pane only |
+| Pattern | `--kawung` | Top left of the sky and lower right of the answer card, always faded out |
 
 - The more a piece must be read, the whiter it is: page pane, then input panel, then chart panel.
-- Use `backdrop-filter` only on what floats over moving content: top bar and presentation bar. The wall is already blurred, so other panes need none, which keeps scrolling smooth on phones.
+- Use `backdrop-filter` only on what floats over moving content: top bar and presentation bar. Other panes need none, which keeps scrolling smooth on phones.
 - With reduced transparency turned on, panes become solid white.
 
 ## Type
 
-One family, **Onest** (`@fontsource-variable/onest`). Large text is semibold with tight tracking, never heavy.
+Two families. **Fraunces** (`@fontsource-variable/fraunces/full.css`, with `"SOFT" 100, "WONK" 0`) for the verdict, page headings, section headings and answer sentences. **Onest** (`@fontsource-variable/onest`) for everything else, including all figures in text, tables and charts.
 
 | Role | Size | Weight | Tracking |
 |---|---|---|---|
-| Verdict (`.besar`) | `clamp(3rem, 1.7rem + 4.8vw, 5.8rem)`, line height .96 | 600 | -.06em |
-| Page heading | `clamp(1.75rem, 1.25rem + 1.9vw, 2.7rem)` | 600 | -.035em |
-| Answer sentence (`.jawaban`) | `clamp(1.3rem, 1.05rem + .95vw, 1.8rem)` | 620 | -.03em |
-| Section heading | 1.36rem | 620 | -.02em |
+| Verdict (`.besar`) | `clamp(3rem, 1.7rem + 4.8vw, 5.8rem)`, line height 1 | 560 | -.035em |
+| Page heading | `clamp(1.8rem, 1.25rem + 2vw, 2.85rem)` | 560 | -.022em |
+| Answer sentence (`.jawaban`) | `clamp(1.3rem, 1.05rem + .95vw, 1.8rem)` | 560 | -.016em |
+| Section heading | 1.46rem | 560 | -.014em |
 | Body | 1rem, line height 1.6 | 400 | 0 |
 
 Left-align text. Keep paragraphs under about 75 characters a line. Use `font-variant-numeric: tabular-nums` in tables and on axes only.
@@ -63,8 +66,8 @@ Left-align text. Keep paragraphs under about 75 characters a line. Use `font-var
 
 - Radius follows size: page pane 34px, panels 28px, controls fully round, slabs 6px.
 - Sections sit 60px apart inside the pane.
-- Navigation is a floating glass bar; below 1340px it becomes a "Menu" button. Never a sideways-scrolling menu.
-- Logo: three slabs under a dashed line on an iridescent square. Do not recolor it.
+- Navigation is a floating glass bar; below 1350px it becomes a "Menu" button. Never a sideways-scrolling menu.
+- Logo: a gunungan holding the Tugu, kawung petals and three slabs of money. Use the file as is on light backgrounds; do not redraw, recolor or crop it.
 - Icons: Lucide outline at 16 to 18px, next to text. An icon-only button needs an accessible label.
 
 ## Components in this repository
@@ -84,16 +87,17 @@ Left-align text. Keep paragraphs under about 75 characters a line. Use `font-var
 | Few choices, one selected | `.tombol-grup` or `.pilihan` |
 | Input area | `.kalkulator .isian` or `.pengatur` |
 | Key findings | `.temuan` |
+| Next steps per class | `rencana()` in `lib/langkah.ts`, shown as `.rencana` rows |
 | Empty or loading area | `.kosong` |
 
 ## Charts
 
 - Put the finding above the chart as a sentence with its figures. Do not title it "Grafik kemiskinan 2018–2026".
 - Charts sit on the whitest panel (`.grafik`), with crisp marks: no glow, blur or glass effect on lines and points.
-- Series colors in order: `#5a49dd`, `#d9456b`, `#c27c06`, `#0e9488`, `#b14fc4`. The order is checked for color blindness between neighbors, so do not shuffle it. With wages against needs, wages are violet and needs rose.
+- Series colors in order: `#474a9c`, `#d05f3a`, `#00917f`, `#b08516`, `#a24fa8`. The order is checked for color blindness between neighbors, so do not shuffle it. With wages against needs, wages are indigo and needs terracotta.
 - Text stays ink or grey; a colored mark beside it carries the series.
 - Name lines at their right end when there is room, and keep the legend.
-- To highlight one item, color it and leave the others `#b9b3d1` at 60%.
+- To highlight one item, color it and leave the others `#b5a9b4` at 60%.
 - Lines are 2.5px with a dot on the last real value. Gridlines are horizontal and faint.
 - Forecasts are dotted, sit inside a shaded range on a tinted region labeled "Perkiraan". Never draw a forecast like measured data.
 - Bars and areas start at zero.
@@ -131,5 +135,7 @@ Interface copy is Indonesian: everyday words, sentence case, and "kamu" for the 
 - The poverty line is the cost of the most basic needs, not a comfortable living standard.
 - BPS measures spending while the calculator uses income, so a result is an estimate.
 - Correlation is not cause. Label an explanation as "dugaan".
+- Link only to official services, and say when the address was last checked. The class shown is an estimate; agencies decide who receives aid.
+- Say that official registration is free, so people can spot fraud.
 - Name the source and show whether data is live from BPS or a stored copy.
 - This is not an official BPS product. Do not use the BPS logo or imply endorsement.

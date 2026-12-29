@@ -96,6 +96,7 @@ export default function HalCukup() {
           <p className="langkah">{kurang > 0
             ? <>Supaya aman dari risiko jatuh miskin, rumah tangga {orang} orang perlu <b>{rp(aman)}</b> sebulan. Masih kurang <b>{rp(kurang)}</b>.</>
             : <>Batas aman untuk {orang} orang adalah <b>{rp(aman)}</b> sebulan. Kamu punya ruang <b>{rp(-kurang)}</b> di atasnya.</>}</p>
+          <p className="langkah"><button className="tautan rapat-t" onClick={() => keHal("siaga")}>Coba kalau musibah datang</button></p>
           <p className="redup kecil">Angka di bawah tiap anak tangga adalah uang per orang per bulan di {wilayah}.</p></div>
         <Tangga rasio={p.rasio} gk={p.gk} />
       </section>

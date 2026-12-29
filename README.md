@@ -17,15 +17,17 @@ Datanya diambil lewat **API resmi BPS** (domain 3400) dan siap di-hosting di Ver
 ## Halaman
 
 1. **Cukupkah?** Penghasilan, jumlah orang, dan tempat tinggal diubah menjadi posisi di tangga kesejahteraan BPS.
-2. **Mesin Waktu.** Upah minimum lawan kebutuhan dasar sampai 2035, lengkap dengan rentang dan uji ketepatan.
-3. **100 Warga.** Persentase digambar sebagai 100 orang, bisa diputar per tahun.
-4. **Pola Tersembunyi.** Mencari hal yang bergerak bersama (korelasi dan regresi) dan wilayah yang paling mirip (klaster).
-5. **Tebak Data.** Penonton menggambar perkiraannya sebelum data dibuka.
-6. **Kursi Gubernur.** Membagi kemampuan mengentaskan 40 ribu orang ke lima wilayah.
-7. **Jelajah BPS.** Mencari tabel BPS DIY, digambar dan diringkas otomatis.
-8. **Sumber Data.** Status tiap tabel (langsung atau salinan), rilis terbaru BPS, dan arti istilah.
+2. **Langkahmu.** Langkah lanjutan untuk kelima kelas, dari bantuan sosial dan lowongan sampai cara membantu, dengan tautan layanan resmi.
+3. **Siaga.** Simulasi musibah: berapa lama keluarga bertahan, apa yang diurus lebih dulu, dan berapa tabungan yang perlu disiapkan.
+4. **Mesin Waktu.** Upah minimum lawan kebutuhan dasar sampai 2035, lengkap dengan rentang dan uji ketepatan.
+5. **100 Warga.** Persentase digambar sebagai 100 orang, bisa diputar per tahun.
+6. **Pola Tersembunyi.** Mencari hal yang bergerak bersama (korelasi dan regresi) dan wilayah yang paling mirip (klaster).
+7. **Tebak Data.** Penonton menggambar perkiraannya sebelum data dibuka.
+8. **Kursi Gubernur.** Membagi kemampuan mengentaskan 40 ribu orang ke lima wilayah.
+9. **Jelajah BPS.** Mencari tabel BPS DIY, digambar dan diringkas otomatis.
+10. **Sumber Data.** Status tiap tabel (langsung atau salinan), rilis terbaru BPS, dan arti istilah.
 
-Tombol **Mode presentasi** memandu delapan langkah cerita (panah kiri/kanan untuk pindah, Esc untuk keluar).
+Tombol **Presentasi** memandu sepuluh langkah cerita (panah kiri/kanan untuk pindah, Esc untuk keluar).
 
 ## Hosting di Vercel
 
@@ -56,6 +58,7 @@ npm run dev
 ## Metode dan batasannya
 
 - **Kelas kesejahteraan** memakai kelipatan garis kemiskinan: miskin <1, rentan 1–1,5, menuju menengah 1,5–3,5, menengah 3,5–17, atas >17. BPS mengukur *pengeluaran*, sedangkan kalkulator memakai *penghasilan*, jadi hasilnya perkiraan.
+- **Siaga** menghitung bulan demi bulan: kebutuhan dikurangi penghasilan yang tersisa dan JKP (60% upah, upah paling tinggi Rp5 juta, 6 bulan, PP 6/2025), sisanya diambil dari tabungan. Kenaikan harga pangan hanya mengenai 73% belanja, sesuai porsi makanan dalam garis kemiskinan DIY Maret 2026.
 - **Perkiraan** meneruskan rata-rata kenaikan 5 tahun terakhir. Rentangnya dari simpangan kenaikan tahunan (±1,28 simpangan baku × akar jarak tahun, sekitar 80%).
 - **Uji ketepatan** menebak 3 tahun terakhir hanya dengan data sebelumnya.
 - **Kursi Gubernur** hanya menghitung akibat pembagian, dengan biaya per orang dianggap sama. Jumlah penduduk diturunkan dari jumlah miskin dibagi persentase miskin.

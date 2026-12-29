@@ -5,6 +5,7 @@ import { hubungan, klaster, potong, skala, ujiCara, type Simpul } from "../lib/s
 import { bagiKuota, balapan, cagr, KELAS, kelasDari, keadaan, ramal, ujiRamalan, type Keadaan } from "../lib/hitung.ts";
 import { tahunJatuh, tanggungan, temuan } from "../lib/temuan.ts";
 import { jamKerja, keKelasBerikut, kurangRata, rencana } from "../lib/langkah.ts";
+import { lama, perbandingan, simulasi, tabunganPerlu, urusan, type Musibah, type RumahTangga } from "../lib/siaga.ts";
 import { geserLog } from "../lib/format.ts";
 import { uraikan } from "../lib/uraikan.ts";
 import { WILAYAH, linkTabel, normalWilayah, type Titik, type Wilayah } from "../lib/tabel.ts";
@@ -145,4 +146,44 @@ test("tombol panah pada geser logaritmik tidak pernah macet", () => {
   while (n > 500_000 && langkah < 2000) { const b = g.dari(Math.max(0, g.ke(n) - 1), n); assert.ok(b < n, String(n)); n = b; langkah++; }
   assert.equal(n, 500_000);
   while (n < 50_000_000) { const b = g.dari(Math.min(1000, g.ke(n) + 1), n); assert.ok(b > n, String(n)); n = b; }
+});
+const DASAR: RumahTangga = { gaji: 3_000_000, gk: 800_000, orang: 4, tabungan: 3_000_000, belanja: 3_000_000, kena: ["phk"], bagian: 1, minggu: 4, turun: 0.4, naik: 0.2, biaya: 1_000_000, obat: 5_000_000, jkp: false, bpjs: true };
+test("lama bertahan saat musibah dihitung tepat", () => {
+  assert.equal(simulasi(DASAR).tahan, 1);
+  // JKP 60% x 3 juta = 1,8 juta, kurangnya 1,2 juta sebulan
+  assert.equal(simulasi({ ...DASAR, jkp: true }).tahan, 2.5);
+  assert.equal(lama(2.5), "2 bulan 15 hari"); assert.equal(lama(1), "1 bulan"); assert.equal(lama(Infinity), "lebih dari setahun");
+  // upah di atas Rp5 juta tetap dihitung Rp5 juta
+  assert.equal(simulasi({ ...DASAR, gaji: 9e6, belanja: 9e6, jkp: true }).bulan[0].jkp, 3_000_000);
+  // JKP berhenti setelah bulan keenam
+  const j = simulasi({ ...DASAR, belanja: 1_800_000, tabungan: 900_000, jkp: true });
+  assert.equal(j.bulan[5].jkp, 1_800_000); assert.equal(j.bulan[6].jkp, 0); assert.equal(j.tahan, 6.5);
+  // biaya yang melebihi tabungan langsung membuat kurang
+  const b = simulasi({ ...DASAR, kena: ["biaya"], biaya: 4_000_000 });
+  assert.deepEqual([b.tahan, b.kurangAwal], [0, 1_000_000]);
+  assert.equal(simulasi({ ...DASAR, kena: [] }).tahan, Infinity);
+  // pangan naik 20% menaikkan belanja 14,604%
+  assert.ok(Math.abs(simulasi({ ...DASAR, kena: ["harga"] }).bulan[0].butuh - 3_438_120) < 1);
+  // sakit 26 minggu = 6 bulan tanpa penghasilan
+  const m = simulasi({ ...DASAR, kena: ["sakit"], minggu: 26 });
+  assert.equal(m.bulan[5].gaji, 0); assert.equal(m.bulan[6].gaji, 3_000_000);
+});
+test("tiap tiang bulanan pas sebesar kebutuhannya, dan tabungan tidak pernah minus", () => {
+  const semua: Musibah[] = ["phk", "sakit", "sepi", "harga", "biaya"];
+  for (let i = 0; i < 32; i++) for (const jkp of [true, false]) for (const bagian of [0.3, 1]) {
+    const k = { ...DASAR, kena: semua.filter((_, n) => i & (1 << n)), jkp, bagian, bpjs: i % 2 > 0, tabungan: 7_000_000 };
+    for (const b of simulasi(k).bulan) { assert.ok(Math.abs(b.gaji + b.jkp + b.tabungan + b.kurang - b.butuh) < 1); assert.ok(b.sisa >= 0); }
+    // tabungan yang disarankan memang membuat bertahan selama targetnya, dan tidak berlebihan
+    for (const n of [1, 3, 6]) { const perlu = tabunganPerlu(k, n); assert.ok(simulasi({ ...k, tabungan: perlu + 1 }).tahan >= n - 1e-6); if (perlu > 1000) assert.ok(simulasi({ ...k, tabungan: perlu - 1000 }).tahan < n); }
+    assert.equal(perbandingan(k).filter((x) => x.kini).length, 1);
+  }
+});
+test("setiap musibah punya urusan dengan tautan resmi dan tanpa kembar", () => {
+  const RESMI = /^https:\/\/([\w-]+\.)*(go\.id|jasaraharja\.co\.id)\//;
+  for (const w of WILAYAH) for (const kena of [["phk"], ["sakit"], ["sepi"], ["harga"], ["biaya"], ["phk", "sakit", "sepi", "harga", "biaya"]] as Musibah[][]) {
+    const u = urusan(kena, w, true);
+    assert.ok(u.length >= 2); assert.equal(new Set(u.map((x) => x.id)).size, u.length);
+    assert.ok(u.every((x, i) => !i || x.kapan >= u[i - 1].kapan));
+    for (const l of u) { assert.equal(!!l.url, !!l.layanan); for (const t of [l.url, l.juga?.url]) if (t) assert.match(t, RESMI); }
+  }
 });

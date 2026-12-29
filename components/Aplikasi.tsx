@@ -1,10 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Hourglass, Waypoints, Footprints, Landmark, Menu, Pencil, Presentation, Search, FileCheck2, Users, Wallet, X, type LucideIcon } from "lucide-react";
+import { Hourglass, Waypoints, Footprints, Landmark, Menu, Pencil, Presentation, Search, FileCheck2, Umbrella, Users, Wallet, X, type LucideIcon } from "lucide-react";
 import { Penyedia, useSitus, type DataSitus, type Halaman } from "@/lib/konteks";
 import HalCukup from "./HalCukup";
 import HalLangkah from "./HalLangkah";
+import HalSiaga from "./HalSiaga";
 import HalWaktu from "./HalWaktu";
 import HalWarga from "./HalWarga";
 import HalPola from "./HalPola";
@@ -18,6 +19,7 @@ import { putarPembuka } from "./Pembuka";
 const MENU: { h: Halaman; nama: string; ikon: LucideIcon; isi: () => React.ReactNode }[] = [
   { h: "cukup", nama: "Cukupkah?", ikon: Wallet, isi: HalCukup },
   { h: "langkah", nama: "Langkahmu", ikon: Footprints, isi: HalLangkah },
+  { h: "siaga", nama: "Siaga", ikon: Umbrella, isi: HalSiaga },
   { h: "waktu", nama: "Mesin Waktu", ikon: Hourglass, isi: HalWaktu },
   { h: "warga", nama: "100 Warga", ikon: Users, isi: HalWarga },
   { h: "pola", nama: "Pola Tersembunyi", ikon: Waypoints, isi: HalPola },
@@ -63,7 +65,7 @@ function Rangka() {
             <li key={m.h}><button aria-current={m.h === hal ? "page" : undefined} onClick={() => { keHal(m.h); setMenu(false); }}>
               <m.ikon size={18} aria-hidden /><span>{m.nama}</span>
               {m.h === hal && <motion.i layoutId="tab" className="tab" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}</button></li>))}</ul>
-          <button className="mulai" onClick={() => { setMenu(false); setTampil(true); }}><Presentation size={17} aria-hidden />Mode presentasi</button>
+          <button className="mulai" onClick={() => { setMenu(false); setTampil(true); }}><Presentation size={17} aria-hidden />Presentasi</button>
         </nav>
       </header>
       <main id="lembar" className={tampil ? "sedang-tampil" : ""}>

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import umk from "@/data/upah-minimum.json";
 import { DIPERIKSA, SUMBER_P1, TAHUN_P1 } from "@/lib/langkah";
+import { SUMBER_JKP, SUMBER_PANGAN } from "@/lib/siaga";
 import { daftar, tanggal } from "@/lib/format";
 import { useSitus, type Halaman } from "@/lib/konteks";
 import { linkTabel } from "@/lib/tabel";
@@ -36,7 +37,7 @@ export default function HalSumber() {
           <tbody>{data.status.map((s) => <tr key={s.id}><td><b>{s.nama}</b></td><td><a href={linkTabel(s.id)} target="_blank" rel="noreferrer">Tabel {s.id}<ExternalLink size={13} /></a></td><td className="kanan">{s.terbaru}</td><td><span className={`asal ${s.asal}`}>{s.asal === "langsung" ? "Langsung dari API" : "Salinan tersimpan"}</span></td></tr>)}</tbody>
         </table></div>
         {data.umkNonBps.length > 0 && <p className="catatan">Upah minimum {daftar(data.umkNonBps.map(String))} belum ada di tabel BPS, jadi dipakai angka {data.umkNonBps.map((t, i) => { const s = (umk.sumber as Record<string, { nama: string; url: string }>)[t]; return <span key={t}>{i > 0 && " dan "}<a href={s.url} target="_blank" rel="noreferrer">{s.nama}</a></span>; })}. Begitu BPS merilisnya, angka BPS otomatis dipakai.</p>}
-        <p className="catatan">Di halaman <button className="tautan rapat-t" onClick={() => keHal("langkah")}>Langkahmu</button>, kekurangan rata-rata warga miskin memakai <a href={SUMBER_P1.url} target="_blank" rel="noreferrer">{SUMBER_P1.nama}</a> tahun {TAHUN_P1}, yang disalin manual. Alamat layanannya dicocokkan dengan situs resmi pada {DIPERIKSA}.</p>
+        <p className="catatan">Di halaman <button className="tautan rapat-t" onClick={() => keHal("langkah")}>Langkahmu</button>, kekurangan rata-rata warga miskin memakai <a href={SUMBER_P1.url} target="_blank" rel="noreferrer">{SUMBER_P1.nama}</a> tahun {TAHUN_P1}, yang disalin manual. Alamat layanannya dicocokkan dengan situs resmi pada {DIPERIKSA}. Halaman <button className="tautan rapat-t" onClick={() => keHal("siaga")}>Siaga</button> memakai aturan JKP dari <a href={SUMBER_JKP.url} target="_blank" rel="noreferrer">{SUMBER_JKP.nama}</a> dan porsi makanan dalam garis kemiskinan dari <a href={SUMBER_PANGAN.url} target="_blank" rel="noreferrer">{SUMBER_PANGAN.nama}</a>.</p>
       </section>
       <section className="blok">
         <h2>Bagaimana data dibersihkan?</h2>
@@ -65,6 +66,7 @@ export default function HalSumber() {
           <div><dt>Batas aman</dt><dd>1,5 kali garis kemiskinan. Di bawah itu, BPS dan Bank Dunia menyebutnya rentan miskin.</dd></div>
           <div><dt>Kedalaman kemiskinan (P1)</dt><dd>Seberapa jauh rata-rata pengeluaran warga miskin dari garis kemiskinan. Makin kecil, makin dekat mereka untuk keluar dari kemiskinan.</dd></div>
           <div><dt>Desil</dt><dd>Urutan kesejahteraan keluarga yang dibagi sepuluh. Desil 1 adalah 10% keluarga terbawah. Dipakai pemerintah untuk menentukan penerima bantuan.</dd></div>
+          <div><dt>JKP</dt><dd>Jaminan Kehilangan Pekerjaan dari BPJS Ketenagakerjaan: uang tunai, info lowongan, dan pelatihan untuk pekerja yang kena PHK.</dd></div>
           <div><dt>Kelas menengah</dt><dd>Pengeluaran per orang 3,5 sampai 17 kali garis kemiskinan.</dd></div>
           <div><dt>Pengangguran</dt><dd>Orang yang mencari kerja tapi belum mendapatkannya, dibagi semua orang yang bekerja atau mencari kerja.</dd></div>
           <div><dt>Kualitas hidup (IPM)</dt><dd>Nilai 0 sampai 100 dari umur, pendidikan, dan pengeluaran warga. Makin tinggi makin baik.</dd></div>

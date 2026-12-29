@@ -225,6 +225,18 @@ select { min-height: 42px; padding: 6px 14px; border-radius: 21px; border: 0; ba
   .anak { grid-template-columns: auto 24px; align-items: center; justify-content: start; justify-items: start; gap: 4px; } .anak i { height: 16px; width: calc(var(--naik) * 9px); border-radius: 8px; grid-column: 1; grid-row: 1; } .anak svg { height: 32px; width: 19px; grid-column: 2; grid-row: 1; }
   .langkah-data { grid-template-columns: 1fr; gap: 18px; } .kalkulator .vonis-atas { flex-wrap: wrap; } .bagikan { justify-items: start; } .bagikan small { max-width: none; text-align: left; }
 }
+/* ---- siaga ---- */
+.musibah button { display: inline-flex; align-items: center; gap: 9px; } .rumahku { font-size: .94rem; line-height: 1.55; } .siaga .isian { gap: 18px; } .siap { row-gap: 46px !important; }
+@media (min-width: 821px) { .siaga .vonis { position: sticky; top: 92px; align-self: start; min-height: 540px; } }
+.centang.rata { justify-content: flex-start; padding: 0; text-align: left; } .centang.rata span { flex: none; }
+.besar.sedang { font-size: clamp(2.5rem, 1.6rem + 3.3vw, 4.5rem); text-wrap: balance; } .siaga .penjelas { margin-top: 12px; }
+.bulanan { margin: auto 0 0; padding-top: 22px; } .bulanan figcaption { font-size: .87rem; margin-top: 8px; } .bulanan rect { transition: height .25s, y .25s; }
+.tak-tertutup { fill: #ffffff73; stroke: var(--bata); stroke-width: 1.5; stroke-dasharray: 4 3; } .kosong-l { background: #ffffffb3; box-shadow: inset 0 0 0 1.5px var(--bata); }
+.kapan { margin-top: 26px; } .kapan > h3 { font-size: 1.1rem; color: var(--nila-tua); } .kapan .rencana { margin-top: 0; } .kapan .rencana > li:last-child { border-bottom: 0; }
+.uraian .tenggat { display: flex; align-items: center; gap: 7px; font-weight: 620; font-size: .94rem; color: #8f3517; } .tenggat svg { flex: none; }
+.napas { display: grid; gap: 14px; margin-top: 18px; } .napas li { display: grid; grid-template-columns: 1fr auto; gap: 5px 14px; font-size: .95rem; } .napas b { font-weight: 560; } .napas .rel { grid-column: 1 / 3; height: 12px; } .napas .kini span:first-child, .napas .kini b { font-weight: 680; }
+.target { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 16px 0 20px; }
+
 /* ---- pembuka: kelir, blencong, gunungan. --s = besar gunungan, --l = gapura tertutup (0) atau terbuka (1) ---- */
 @font-face { font-family: "Aksara"; src: url("./aksara.woff2") format("woff2"); font-display: block; }
 @property --s { syntax: "<number>"; inherits: true; initial-value: 1; }

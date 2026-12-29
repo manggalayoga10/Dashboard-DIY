@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { BriefcaseBusiness, CalendarPlus, Check, ExternalLink, GraduationCap, HandCoins, HandHeart, HeartPulse, PiggyBank, School, ShieldCheck, Store, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, CalendarPlus, Check, Clock, ExternalLink, GraduationCap, HandCoins, HandHeart, HeartPulse, PiggyBank, School, ShieldCheck, Store, type LucideIcon } from "lucide-react";
 import { akhir, KELAS } from "@/lib/hitung";
 import { angka, geserLog, rp, rpRingkas } from "@/lib/format";
 import { posisi, useSitus } from "@/lib/konteks";
-import { DIPERIKSA, jamKerja, keKelasBerikut, kurangRata, rencana, SUMBER_P1, TAHUN_P1, type Jenis } from "@/lib/langkah";
+import { DIPERIKSA, jamKerja, keKelasBerikut, kurangRata, rencana, SUMBER_P1, TAHUN_P1, type Jenis, type Langkah } from "@/lib/langkah";
 import { WILAYAH } from "@/lib/tabel";
 import { Kepala, SOSOK } from "./Bagian";
 
@@ -12,7 +12,7 @@ export const IKON: Record<Jenis, LucideIcon> = { bantuan: HandCoins, kesehatan: 
 const SIMPAN = "jogja-cukup-langkah";
 
 /** Daftar langkah yang sudah dikerjakan, hanya disimpan di perangkat ini. */
-function useCentang() {
+export function useCentang() {
   const [sudah, setSudah] = useState<string[]>([]);
   useEffect(() => { try { const x = JSON.parse(localStorage.getItem(SIMPAN) ?? "[]"); if (Array.isArray(x)) setSudah(x.filter((y) => typeof y === "string")); } catch { /* penyimpanan ditolak browser */ } }, []);
   const ubah = (id: string) => setSudah((l) => { const b = l.includes(id) ? l.filter((x) => x !== id) : [...l, id]; try { localStorage.setItem(SIMPAN, JSON.stringify(b)); } catch { /* tetap jalan tanpa disimpan */ } return b; });
@@ -28,6 +28,21 @@ function unduhPengingat() {
     `DTSTART;VALUE=DATE:${hari(t)}`, `DTEND;VALUE=DATE:${hari(besok)}`, "SUMMARY:Cek lagi langkahku di Jogja Cukup?", `URL:${location.href}`, `DESCRIPTION:Buka ${location.href}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([isi], { type: "text/calendar" })), download: "cek-jogja-cukup.ics" });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+export function BarisLangkah({ l, beres, utama, ubah, tenggat }: { l: Langkah; beres: boolean; utama: boolean; ubah: () => void; tenggat?: string }) {
+  const Ikon = IKON[l.jenis];
+  return (
+    <li className={beres ? "beres" : undefined}>
+      <span className="lambang"><Ikon size={22} aria-hidden /></span>
+      <div className="uraian"><h2>{l.judul}</h2>{tenggat && <p className="tenggat"><Clock size={16} aria-hidden />{tenggat}</p>}<p>{l.isi}</p>{l.siapkan && <p className="siapkan"><b>Siapkan:</b> {l.siapkan}.</p>}</div>
+      <div className="tindakan">
+        {l.url && <a className={utama ? "tombol" : "tombol halus"} href={l.url} target="_blank" rel="noreferrer">{l.layanan}<ExternalLink size={15} aria-hidden /></a>}
+        {l.juga && <a className="juga" href={l.juga.url} target="_blank" rel="noreferrer">{l.juga.nama}</a>}
+        <button className="centang" aria-pressed={beres} onClick={ubah}><span aria-hidden>{beres && <Check size={15} strokeWidth={3} />}</span>Sudah kulakukan</button>
+      </div>
+    </li>
+  );
 }
 
 const langkahUang = (n: number) => (n < 500_000 ? 10_000 : n < 2_000_000 ? 50_000 : 250_000);
@@ -99,20 +114,7 @@ export default function HalLangkah() {
         </div>
       </section>
 
-      <ol className="rencana">{r.langkah.map((l) => {
-        const Ikon = IKON[l.jenis], beres = sudah.includes(l.id);
-        return (
-          <li key={l.id} className={beres ? "beres" : undefined}>
-            <span className="lambang"><Ikon size={22} aria-hidden /></span>
-            <div className="uraian"><h2>{l.judul}</h2><p>{l.isi}</p>{l.siapkan && <p className="siapkan"><b>Siapkan:</b> {l.siapkan}.</p>}</div>
-            <div className="tindakan">
-              {l.url && <a className={l.id === utama ? "tombol" : "tombol halus"} href={l.url} target="_blank" rel="noreferrer">{l.layanan}<ExternalLink size={15} aria-hidden /></a>}
-              {l.juga && <a className="juga" href={l.juga.url} target="_blank" rel="noreferrer">{l.juga.nama}</a>}
-              <button className="centang" aria-pressed={beres} onClick={() => ubah(l.id)}><span aria-hidden>{beres && <Check size={15} strokeWidth={3} />}</span>Sudah kulakukan</button>
-            </div>
-          </li>
-        );
-      })}</ol>
+      <ol className="rencana">{r.langkah.map((l) => <BarisLangkah key={l.id} l={l} beres={sudah.includes(l.id)} utama={l.id === utama} ubah={() => ubah(l.id)} />)}</ol>
 
       {i >= 2 && <GotongRoyong gaji={p.gaji} />}
       <p className="catatan">Posisi di sini adalah perkiraan. Yang menentukan penerima bantuan adalah instansi masing-masing, lewat data mereka sendiri. Pendaftaran bantuan, pelatihan, dan lowongan resmi tidak dipungut biaya, jadi tolak siapa pun yang meminta uang. Centangmu hanya tersimpan di perangkat ini. Alamat layanan dicocokkan {DIPERIKSA}; syarat dan jadwal bisa berubah, jadi ikuti yang tertulis di situsnya.</p>

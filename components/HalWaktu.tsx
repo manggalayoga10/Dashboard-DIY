@@ -70,7 +70,7 @@ export default function HalWaktu() {
       <div className="dua-kolom">
         <section className="blok">
           <h2>Siapa menang balapan sejak {lomba[0].dari}?</h2>
-          <p className="redup">Kenaikan total sampai {lomba[0].ke}. Bila titik merah ada di kanan, kebutuhan dasar naik lebih cepat dari upah.</p>
+          <p className="redup">Kenaikan total sampai {lomba[0].ke}. Bila titik merah muda ada di kanan, kebutuhan dasar naik lebih cepat dari upah.</p>
           <ul className="legenda"><li><i style={{ background: UPAH }} />Upah minimum</li><li><i style={{ background: BUTUH }} />Kebutuhan dasar</li></ul>
           <div className="halter">
             {lomba.map((l) => (

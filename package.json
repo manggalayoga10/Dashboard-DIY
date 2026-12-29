@@ -15,7 +15,7 @@
     "bps-tiruan": "node scripts/bps-tiruan.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/onest": "^6.0.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",

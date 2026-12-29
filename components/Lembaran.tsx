@@ -38,21 +38,24 @@ export default function Lembaran({ per, gk, orang }: { per: number; gk: number; 
       <div ref={ref} className="grafik-badan">
         <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} role="img"
           aria-label={`Uang dibagi untuk ${orang} orang: ${rp(per)} per orang. Garis kemiskinan ${rp(gk)}, batas aman ${rp(aman)}.`}>
+          <defs>
+            <linearGradient id="kilau" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity=".5" /><stop offset=".5" stopColor="#fff" stopOpacity=".04" /><stop offset="1" stopColor="#fff" stopOpacity=".12" /></linearGradient>
+          </defs>
           {Array.from({ length: orang }, (_, o) => (
             <g key={o} transform={`translate(${slot * o + (slot - lebar) / 2},0)`}>
               {isi.map((x, i) => {
                 const t = x.n * s, tinggi = Math.max(0.8, t - (t > 5 ? 2 : t > 2 ? 0.8 : 0)), y = dasar - alas[i] * s - t;
-                return <g key={i}><rect width={lebar} height={tinggi} y={y} rx={Math.min(2, tinggi / 2)} fill={x.warna} />
-                  {tinggi > 9 && <ellipse cx={lebar / 2} cy={y + tinggi / 2} rx={Math.min(lebar * 0.16, 11)} ry={Math.min(tinggi * 0.32, 9)} fill="#fff" opacity={0.32} />}</g>;
+                return <g key={i}><rect width={lebar} height={tinggi} y={y} rx={Math.min(6, tinggi / 2)} fill={x.warna} fillOpacity={0.95} />
+                  {tinggi > 5 && <rect x={0.6} width={lebar - 1.2} height={tinggi - 1.2} y={y + 0.6} rx={Math.min(5.4, tinggi / 2)} fill="url(#kilau)" stroke="#fff" strokeOpacity={0.6} strokeWidth={1.1} />}</g>;
               })}
-              {kosong.map((n, i) => { const t = n * s; return t > 3 && <rect key={i} x={0.75} width={lebar - 1.5} height={t - 2.5} y={dasar - (per + alasKosong[i]) * s - t + 0.75} rx={2} className="lembar-kosong" />; })}
+              {kosong.map((n, i) => { const t = n * s; return t > 3 && <rect key={i} x={0.75} width={lebar - 1.5} height={t - 2.5} y={dasar - (per + alasKosong[i]) * s - t + 0.75} rx={Math.min(6, t / 2 - 1)} className="lembar-kosong" />; })}
               <path d={SOSOK} transform={`translate(${lebar / 2},${H - 4})`} className="sosok" />
             </g>
           ))}
           <Batas n={aman} nama="Batas aman" /><Batas n={gk} nama="Garis kemiskinan" bawah />
         </svg>
       </div>
-      <figcaption>Tiap tumpukan adalah jatah satu orang. Satu lembar merah {rpRingkas(lembar)}.{kosong.length > 0 && " Kotak kosong adalah uang yang masih kurang."}</figcaption>
+      <figcaption>Tiap tumpukan adalah jatah satu orang. Satu keping merah muda {rpRingkas(lembar)}.{kosong.length > 0 && " Kotak kosong adalah uang yang masih kurang."}</figcaption>
     </figure>
   );
 }

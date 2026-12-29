@@ -106,7 +106,7 @@ export default function HalTebak() {
   return (
     <>
       <Kepala judul="Tebak dulu, baru lihat datanya">Gambar perkiraanmu di grafik. Cara ini membuat angka lebih mudah diingat, dan sering kali kenyataannya mengejutkan.</Kepala>
-      <section className="blok rapat">
+      <section className="soal-kaca">
         <div className="soal-atas"><h2>{soal[no].tanya}</h2><span className="redup">Soal {no + 1} dari {soal.length}</span></div>
         <Papan key={`${no}-${ronde}`} soal={soal[no]} onSelesai={(s) => setSkor((l) => { const b = [...l]; b[no] = s; return b; })} />
         {skor[no] !== undefined && (

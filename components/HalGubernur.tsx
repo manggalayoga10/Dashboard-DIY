@@ -64,7 +64,7 @@ export default function HalGubernur() {
               );
             })}
           </div>
-          <p className="redup">Panjang batang adalah persentase warga miskin. Bayangan abu-abu adalah keadaan {th}. Garis putus-putus menandai 10%.</p>
+          <p className="redup">Panjang batang adalah persentase warga miskin. Sisa batang putih adalah keadaan {th}. Garis putus-putus menandai 10%.</p>
         </section>
         <aside className="label-jawaban akibat" aria-live="polite">
           <h2>Akibat keputusanmu</h2>

@@ -1,23 +1,21 @@
 /* Jogja Cukup? tokens. Same names and values as app/globals.css and lib/warna.ts. */
 :root {
-  --kuning: #ffd02e;       /* the answer; nothing else */
-  --biru: #1d55b0;         /* wages, and anything the visitor controls */
-  --biru-tua: #123a7f;
-  --merah: #cf3350;        /* needs and poverty */
-  --tinta: #16224a;        /* text, main button */
-  --redup: #4d5a80;        /* secondary text */
-  --kertas: #ffffff;
-  --alas: #edf1f9;         /* input areas, forecast region */
-  --garis: #d6deed;        /* dividers */
-  --bingkai: #a9b6d1;      /* control borders */
-  --latar-orang: #cbd5e8;  /* inactive figures and shapes */
-  --kuning-tua: #e2af0c;   /* inactive figures on yellow */
+  --tinta: #1f1b3a; --redup: #4b4766; --ungu: #5a49dd; --ungu-tua: #4636c4; --merah: #d9456b;
+  --garis: #4a43741f; --bingkai: #6a639066; --latar-orang: #b9b3d199;
+  --huruf: "Onest Variable", system-ui, sans-serif;
 
-  --huruf: "Archivo Variable", system-ui, sans-serif;
+  --kaca: linear-gradient(145deg, #ffffffa6, #ffffff66);
+  --kaca-terang: linear-gradient(170deg, #fffffff2, #ffffffc4);
+  --kaca-ungu: linear-gradient(178deg, #6f5fe6, #5140d2);
+  --pelangi: linear-gradient(118deg, #ffe0d5 0%, #eedcf9 34%, #d0d7ff 64%, #bdf0ee 100%);
+  /* tepi yang menangkap cahaya dari kiri atas */
+  --tepi: inset 0 0 0 1px #ffffff80, inset 1.5px 1.5px 1px #fffffff2, inset -1px -1.5px 1.5px #ffffffb3;
+  --bayang: 0 1px 2px #2f2a5214, 8px 14px 30px #2f2a5221;
+  --bayang-ungu: inset 0 1.5px 1px #ffffff8c, inset 0 -5px 9px #a99fff73, inset 0 0 0 1px #ffffff38, 4px 9px 20px #5a49dd57;
 
   /* chart series, in this order (checked for color blindness between neighbors) */
-  --seri-1: #1d55b0; --seri-2: #cf3350; --seri-3: #c98500; --seri-4: #8a56c2; --seri-5: #12936f;
+  --seri-1: #5a49dd; --seri-2: #d9456b; --seri-3: #c27c06; --seri-4: #0e9488; --seri-5: #b14fc4;
 
   /* welfare classes, light to dark: poorer to richer */
-  --kelas-miskin: #8bb0ea; --kelas-rentan: #6590dc; --kelas-menuju: #3f72c8; --kelas-menengah: #1d55b0; --kelas-atas: #123a7f;
+  --kelas-miskin: #a398ef; --kelas-rentan: #8577e8; --kelas-menuju: #6a59e0; --kelas-menengah: #4f3dcb; --kelas-atas: #372a96;
 }

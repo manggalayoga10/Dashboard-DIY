@@ -50,7 +50,7 @@ function Rangka() {
     <div className="rangka">
       <header className="atas">
         <button className="merek" onClick={() => keHal("cukup")} aria-label="Jogja Cukup?, ke halaman pertama">
-          <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden><rect width="38" height="38" rx="7" fill="#ffd02e" /><path d="M6 11.5h26" stroke="#16224a" strokeWidth="2.6" strokeDasharray="5.2 3.2" /><path d="M10 17h18v4H10z" fill="#1d55b0" /><path d="M10 22.5h18v4H10zM10 28h18v4H10z" fill="#cf3350" /></svg>
+          <svg width="36" height="36" viewBox="0 0 38 38" aria-hidden><defs><linearGradient id="kaca-logo" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffb9a3"/><stop offset=".45" stopColor="#a997ff"/><stop offset="1" stopColor="#5fe0d8"/></linearGradient></defs><rect width="38" height="38" rx="11" fill="url(#kaca-logo)"/><path d="M7 11.5h24" stroke="#1f1b3a" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="4.4 4"/><g fill="#fff"><rect x="10" y="16.5" width="18" height="4.2" rx="2.1"/><rect x="10" y="22" width="18" height="4.2" rx="2.1"/><rect x="10" y="27.5" width="18" height="4.2" rx="2.1"/></g></svg>
           <b>Jogja Cukup?</b>
         </button>
         <button id="tombol-menu" className="buka-menu" aria-expanded={menu} aria-controls="menu-utama" onClick={() => setMenu(!menu)}>{menu ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}Menu</button>
